@@ -1,0 +1,304 @@
+#####################
+Leptons Specification
+#####################
+
+.. contents:: Table of Contents
+
+******************
+Understanding Time
+******************
+Historical portfolio weights, historical returns and ongoing portfolio weights updates always contain a :code:`date` field in the format :code:`YYYYMMDD`. The compressed market representation consumed by the corresponding lepton to generate the associated update is as-of the end of that trading day Eastern Time.
+
+Portfolio weights updates are usually available shortly after exchange close on the associated :code:`date`, and in any case before 7AM PT on the business day following the associated :code:`date` field.
+
+
+
+*******************************
+Understanding Portfolio Weights
+*******************************
+Here is what a series of portfolio weights updates of a lepton over a week might look like
+
++------------+------------+------------+-------------+------------+
+|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_FR | CME_C_1_FR |
++============+============+============+=============+============+
+|  20180608  |     0.1    |     0.4    |     -0.3    |    -0.2    |
++------------+------------+------------+-------------+------------+
+|  20180611  |     0.2    |    -0.1    |     -0.4    |     0.3    |
++------------+------------+------------+-------------+------------+
+|  20180612  |     0.5    |     0.0    |     -0.1    |    -0.4    |
++------------+------------+------------+-------------+------------+
+|  20180613  |    -0.5    |     0.2    |      0.2    |     0.1    |
++------------+------------+------------+-------------+------------+
+|  20180614  |    -0.1    |     -0.1   |     -0.3    |     0.5    |
++------------+------------+------------+-------------+------------+
+
+In this simplistic example we assume that the lepton only trade 4 assets so as to ease illustration. However, leptons on the Devise blockchain trade far more assets.
+
+
+Asset Class
+===========
+All leptons currently on the Devise blockchain are futures trading strategies. This is however not a set requirement, as the Devise marketplace can accommodate trading strategies trading on any exchange traded assets. 
+
+Other asset classes will be considered in the future.
+
+Ticker Symbols
+==============
+All future contracts traded by leptons on the Devise blockchain are front-month, with rolling taking place on the first day of the delivery month. For backtesting, front-month contracts are adjusted using the backward-ratio method.
+
+Continuous symbols included in downloaded data take the form :code:`[CME|ICE|CBOE]_<Ticker Symbol>_1_F`. [CME|ICE|CBOE] corresponds to the exchange on which the contract trades, '1' stands for front-month, and 'F' stands for rolling on the first day of the month. 
+
+For instance, CME_BO_1_F is the soybean continuous future contract, ICE_BP_1_F is the British pound continuous future contract, CME_US_1_FR is the 30 year US treasury bond continuous future contract, and CME_C_1_FR is the corn continuous future contract trading on CME.
+
+
+
+Leverage
+========
+The gross leverage [#]_ of portfolio weights suggested by Devise leptons is always 1. Their net exposure [#]_ is always 0; portfolio weights updates suggested by leptons on the Devise blockchain are always long/short and dollar-balanced.
+
+
+How To Buy Or Sell Leptons?
+========================
+Portfolio weights should be understood as the dollar exposures one should have in each exchange traded asset, long if the weight is positive and short otherwise, for 1 dollar of capital.
+
+For instance, the portfolio weight 
+
++------------+------------+------------+-------------+------------+
+|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_FR | CME_C_1_FR |
++============+============+============+=============+============+
+|  20180608  |     0.1    |     0.4    |     -0.3    |    -0.2    |
++------------+------------+------------+-------------+------------+
+
+means that, at the end of the trading date 20180608, the associated lepton decided that its target portfolio should consist of **10% long** of soybean front-month futures, **40% long** of British pound front-month futures, **30% short** of 30 year US treasury bond front-month futures, and **20% short** of corn front-month futures, where percentages represent dollar exposure per unit of capital.
+
+Buying Leptons
+~~~~~~~~~~~~~~
+Let's assume we would like to buy 10,000,000 USD worth of a lepton on Monday 11th June 2018, and hold our position until market open on Monday 17th June 2018. 
+
+To do, we need to have access to the latest target portfolio weights on Monday 11th June 2018, and all target portfolio weights updates until we exit our positions.
+
+Let's reuse our example above:
+
++------------+------------+------------+-------------+----------+
+|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F | CME_C_1_F |
++============+============+============+=============+==========+
+|  20180608  |     0.1    |     0.4    |    -0.3    |   -0.2    |
++------------+------------+------------+-------------+----------+
+|  20180611  |     0.2    |    -0.1    |    -0.4    |    0.3    |
++------------+------------+------------+-------------+----------+
+|  20180612  |     0.5    |     0.0    |    -0.1    |   -0.4    |
++------------+------------+------------+-------------+----------+
+|  20180613  |    -0.5    |     0.2    |     0.2    |    0.1    |
++------------+------------+------------+-------------+----------+
+|  20180614  |    -0.1    |     -0.1   |    -0.3    |    0.5    |
++------------+------------+------------+------------+-----------+
+
+What To Trade?
+^^^^^^^^^^^^^^
+Buying a lepton is done following its investment decisions. It entails three steps:
+
+#. Entering into the position,
+
+#. Rebalancing to closely follow the investment decisions made by the lepton as they change,
+
+#. Flatening all positions to exit the lepton position.
+
+To complete Step 1, throughout the trading day on Monday 11th June 2018, we should be targetting the allocation
+
++------------+------------+------------+------------+-----------+
+|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F | CME_C_1_F |
++============+============+============+============+===========+
+|  20180608  |     0.1    |     0.4    |    -0.3    |   -0.2    |
++------------+------------+------------+------------+-----------+
+
+which is last known at the time. To do so, he/she needs to:
+
+* Buy 1,000,000 USD of soybean front-month futures, 
+
+* Buy 4,000,000 USD of British pound front-month futures,
+
+* Short-Sell 3,000,000 USD of 30 year US treasury bond front-month futures,
+
+* Short-Sell 2,000,000 USD of corn front-month futures.
+
+All amounts are in USD exposure, and the exact number of contracts we need to buy depends on the price of the future contract, and contract specifications.
+
+Unlike assets that can be own, which require a single transaction to be bought, to buy a Devise lepton, we need to make sure to closely follow all portfolio updates made by the lepton from this point until we flatten your positions.
+
+The following day (on Tuesday 12th June 2018), a new portfolio update has become available (by 7AM ET), so we need to rebalance our portfolio to the allocation 
+
++------------+------------+------------+------------+-----------+
+|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F | CME_C_1_F |
++============+============+============+============+===========+
+|  20180611  |     0.2    |    -0.1    |    -0.4    |    0.3    |
++------------+------------+------------+------------+-----------+
+
+Doing so requires:
+
+* Calculating our new dollar exposures marked-to-market in each of the 4 futures, and deducing our total wealth marked-to-market,
+
+* Estimating what dollar exposure we should be having in each of the 4 futures to follow the new update,
+
+* Placing trades to bring us in line with the new allocation.
+
+This needs to be repeated every day until, on Monday 17th June 2018, we flatten all our positions in all 4 futures.
+
+
+At What Price?
+^^^^^^^^^^^^^^
+As always, it is impossible to guarantee order completion and average price. For that reason, we provide backtesting data under two delayed execution assumptions in the **Understanding Historical Returns** section below.
+
+Assumption 1: we assume that we will execute all trades at the open price of the trading day following receipt of the update. We call this entry point :code:`o1`.
+
+Assumption 2: we assume that we will execute all trades at the close price of the trading day following receipt of the update. We call this entry point :code:`c1`.
+
+Although we provide historical data under both assumptions, proof-of-usefulness is always based on the most conservative, namely :code:`c1`.
+
+
+
+Selling Leptons
+~~~~~~~~~~~~~~~
+Selling a lepton is done by buying the lepton whose portfolio weights are the opposite of those of the lepton we want to sell.
+
+For instance, let's assume we would like to sell 10,000,000 USD worth of the lepton above on Monday 11th June 2018, and hold our position until market open on Monday 17th June 2018. 
+
+Recalling that the lepton that we want to **sell** has portfolio weights updates 
+
++------------+------------+------------+-------------+----------+
+|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F | CME_C_1_F |
++============+============+============+=============+==========+
+|  20180608  |     0.1    |     0.4    |    -0.3    |   -0.2    |
++------------+------------+------------+-------------+----------+
+|  20180611  |     0.2    |    -0.1    |    -0.4    |    0.3    |
++------------+------------+------------+-------------+----------+
+|  20180612  |     0.5    |     0.0    |    -0.1    |   -0.4    |
++------------+------------+------------+-------------+----------+
+|  20180613  |    -0.5    |     0.2    |     0.2    |    0.1    |
++------------+------------+------------+-------------+----------+
+|  20180614  |    -0.1    |     -0.1   |    -0.3    |    0.5    |
++------------+------------+------------+------------+-----------+
+
+it follows that we need to **buy** the lepton that has portfolio weights updates
+
++------------+------------+------------+-------------+----------+
+|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F | CME_C_1_F |
++============+============+============+=============+==========+
+|  20180608  |    -0.1    |    -0.4    |     0.3    |    0.2    |
++------------+------------+------------+-------------+----------+
+|  20180611  |    -0.2    |     0.1    |     0.4    |   -0.3    |
++------------+------------+------------+-------------+----------+
+|  20180612  |    -0.5    |     0.0    |     0.1    |    0.4    |
++------------+------------+------------+-------------+----------+
+|  20180613  |     0.5    |    -0.2    |    -0.2    |   -0.1    |
++------------+------------+------------+-------------+----------+
+|  20180614  |     0.1    |     0.1    |     0.3    |   -0.5    |
++------------+------------+------------+------------+-----------+
+
+
+Why Use The Buy/Sell Terminology?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Let us generically denote 
+
++------------+------------+------------+------------+------------+
+|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F |  CME_C_1_F |
++============+============+============+============+============+
+|  20180608  |w\ :sub:`11`|w\ :sub:`21`|w\ :sub:`31`|w\ :sub:`41`|
++------------+------------+------------+------------+------------+
+|  20180611  |w\ :sub:`21`|w\ :sub:`22`|w\ :sub:`32`|w\ :sub:`42`|
++------------+------------+------------+------------+------------+
+|  20180612  |w\ :sub:`31`|w\ :sub:`23`|w\ :sub:`33`|w\ :sub:`43`|
++------------+------------+------------+------------+------------+
+|  20180613  |w\ :sub:`41`|w\ :sub:`24`|w\ :sub:`34`|w\ :sub:`43`|
++------------+------------+------------+------------+------------+
+|  20180614  |w\ :sub:`51`|w\ :sub:`25`|w\ :sub:`35`|w\ :sub:`45`|
++------------+------------+------------+------------+------------+
+
+the time series of portfolio weights updates made by a lepton between Friday 08th June 2018 and Friday 11th June 2018.
+
+Let us also denote
+
++------------+------------+------------+------------+------------+
+|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F |  CME_C_1_F |
++============+============+============+============+============+
+|  20180608  |r\ :sub:`11`|r\ :sub:`21`|r\ :sub:`31`|r\ :sub:`41`|
++------------+------------+------------+------------+------------+
+|  20180611  |r\ :sub:`21`|r\ :sub:`22`|r\ :sub:`32`|r\ :sub:`42`|
++------------+------------+------------+------------+------------+
+|  20180612  |r\ :sub:`31`|r\ :sub:`23`|r\ :sub:`33`|r\ :sub:`43`|
++------------+------------+------------+------------+------------+
+|  20180613  |r\ :sub:`41`|r\ :sub:`24`|r\ :sub:`34`|r\ :sub:`43`|
++------------+------------+------------+------------+------------+
+|  20180614  |r\ :sub:`51`|r\ :sub:`25`|r\ :sub:`35`|r\ :sub:`45`|
++------------+------------+------------+------------+------------+
+
+the time series of returns of the future contracts between two entry points. For instance, r\ :sub:`23` is the return between the exchange open (resp. close) on Wednesday 13th June 2018 and the exchange open (resp. close) on Thursday 14th June 2018, when the entry point is o1 (resp. c1).
+
+
+The time series of returns (marked-to-market between two entry points) we would obtain by buying this lepton as described above reads
+
++------------+---------------------------------------------------+
+|    Date    |                                                   |
++============+===================================================+
+|  20180608  |:math:`r_1^b = r_{11}w_{11} + \dots + r_{14}w_{14}`|
++------------+---------------------------------------------------+
+|  20180611  |:math:`r_2^b = r_{21}w_{21} + \dots + r_{24}w_{24}`|
++------------+---------------------------------------------------+
+|  20180612  |:math:`r_3^b = r_{31}w_{31} + \dots + r_{34}w_{34}`|
++------------+---------------------------------------------------+
+|  20180613  |:math:`r_4^b = r_{41}w_{41} + \dots + r_{44}w_{44}`|
++------------+---------------------------------------------------+
+|  20180614  |:math:`r_5^b = r_{51}w_{51} + \dots + r_{54}w_{54}`|
++------------+---------------------------------------------------+
+
+and if we were to sell it, we would obtain returns 
+
++------------+----------------------+
+|    Date    |                      |
++============+======================+
+|  20180608  |:math:`r_1^s = -r_1^b`|
++------------+----------------------+
+|  20180611  |:math:`r_2^s = -r_2^b`|
++------------+----------------------+
+|  20180612  |:math:`r_3^s = -r_3^b`|
++------------+----------------------+
+|  20180613  |:math:`r_4^s = -r_4^b`|
++------------+----------------------+
+|  20180614  |:math:`r_5^s = -r_5^b`|
++------------+----------------------+
+
+Thus, from an investment perspective, following (resp. betting against) the investment decisions made by the lepton is virtually equivalent to buying (resp. selling) an exchange-traded asset with identical returns time series :math:`\left(r_i^b = r_{i1}w_{i1} + \dots + r_{i4}w_{i4}\right)`. 
+
+Assuming that all assets that have identical returns time series are identical for investment purposes, we identify the aforementioned virtual exchange-traded asset to the lepton, and simply say buying/selling leptons.
+
+
+Alternating Between Buying and Selling Leptons
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Like exchange-traded assets, leptons can be bought, sold, ignored, and a combination of these across time. Choosing to buy, sell or ignore a specific lepton is ultimately your responsibility, similarly to how you choose to buy, sell or ignored other assets.
+
+Leptons on the Devise blockchain differ from exchange-traded assets in that they are engineered to make it easier for investment managers to look for alpha/mispricings. 
+
+Like electrons, exchanged-traded symbols are very easy to access but carry less (alpha-revealing) information or weight. Like tauons and muons, leptons on the Devise blockchain are (tradeable representations of financial markets that are) much harder to find, but are a lot more (alpha-revealing) information heavy.
+
+
+********************************
+Understanding Historical Returns
+********************************
+
+
+Performance, Volatility, Holding Period & Turnover
+==================================================
+To get historical performance or trading characteristics of leptons on the Devise blockchain, we invite you to download historical data.
+
+
+Backtest Assumptions
+====================
+Returns associated to a certain date correspond to portfolio weights with the same date. They represent the marked-to-market returns of the portfolios defined by associated portfolio weights between two consecutive entry points. They are also the marked-to-market returns you would get between two consecutive entry points/rebalancing, if you were to buy the corresponding leptons.
+
+Entry points represent the times by which clients are expected to act on portfolio updates. We provide returns for two entry points: the next exchange open (o1), and the next exchange close (c1).
+
+o1 returns assume that clients will act on each portfolio weights update at or around the exchange open following the publication of the portfolio weights update on the API. Returns correspond to the evolution of the associated set of portfolio weights, marked-to-market between the next exchange open and the exchange open after next.
+
+
+c1 returns assume that clients will act on each portfolio update at or around the exchange close following the publication of the portfolio weights update on the API. Returns correspond to the evolution of the associated sets of portfolio weights, marked-to-market between the next exchange close and the exchange close after next.
+
+.. [#] That is, the sum of absolute values of all weights in an update.
+.. [#] That is, the sum of all weights in an update.

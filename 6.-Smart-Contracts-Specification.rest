@@ -1,0 +1,419 @@
+######################################
+Smart Contracts Solidity Specification
+######################################
+
+All functionalities described on this page are available from the :code:`devise` Python package, which can be installed from PyPI
+
+.. code-block:: text
+
+    $ pip install devise
+
+For more details on how to use the :code:`devise` Python package, we invite you to read our `Devise Primer <https://github.com/pitaitechnologies/Devise/wiki/1.-Devise-Primer>`_.
+
+This page is provided for users who would prefer interacting with deployed smart contracts directly or in a different programming language.
+
+
+
+.. contents:: Table of Contents
+
+
+********************
+Token Smart Contract
+********************
+The Devise token (DVZ) is an ERC20 token that can be burned, has a cap, and allows for multiple minters.
+
+All amounts are in micro DVZ: 1 DVZ = 1,000,000 micro DVZ.
+
+Token Allowance Operations
+==========================
+
+approve(address spender, uint amount)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    This transaction sets the allowance (in micro DVZ) of the spender specified to the amount specified. This allows the spender to transfer up to that amount of tokens from the current caller.
+    Transaction: costs gas
+
+increaseApproval(address spender, uint value)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Increases the allowance (in micro DVZ) of a spender.
+    Transaction: costs gas
+
+decreaseApproval(address spender, uint value)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Decreases the allowance (in micro DVZ) of a spender.
+    Transaction: costs gas
+
+allowance(address owner, address spender) returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    The number of micro DVZ that owner authorized spender to transfer out of owner's balance.
+    Call: free
+
+transfer(address to, uint value)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Transfer the number of micro DVZ specified by "value" to the recipient specified by "to".
+    Transaction: costs gas
+
+transferFrom(address from, address to, uint value)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Transfer the number of micro DVZ specified by "value" from the specified "from" address to the recipient specified by "to".
+    Transaction: costs gas
+
+Token Balances and Other Getters
+================================
+
+balanceOf(address holder) returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Returns the current balance in micro DVZ of the holder specified.
+    Call: free
+
+cap() returns (uint)
+^^^^^^^^^^^^^^^^^^^^
+    The maximum number of micro DVZ that can be minted.
+    Call: free
+
+totalSupply() returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    The current number of micro DVZ in circulation.
+    Call: free
+
+decimals() returns (uint8)
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Returns 6: The precision used by this token contract.
+    Call: free
+
+symbol() returns (string)
+^^^^^^^^^^^^^^^^^^^^^^^^^
+    Returns "DVZ".
+    Call: free
+
+name() returns (string)
+^^^^^^^^^^^^^^^^^^^^^^^
+    Returns "Devise".
+    Call: free
+
+Owner Operations
+================
+
+mint(uint amount)
+^^^^^^^^^^^^^^^^^
+    Used by the token owner to mint new tokens, used to increase the number of tokens in circulation up to the cap.
+    Transaction: costs gas
+
+addMinter(address minter)
+^^^^^^^^^^^^^^^^^^^^^^^^^
+    Authorizes an address to mint tokens.
+    Transaction: costs gas
+
+removeMinter(address minter)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Removes authorization from address to mint tokens.
+    Transaction: costs gas
+
+transferOwnership(address newOwner)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Transfers the ownership of the token contract to a new owner.
+    Transaction: costs gas
+
+renounceOwnership()
+^^^^^^^^^^^^^^^^^^^
+    Transfers ownership of token contract to 0x0 thus permanently disabling all owner only functions.
+    Transaction: costs gas
+
+finishMinting()
+^^^^^^^^^^^^^^^
+    Permanently disables minting of new tokens.
+    Transaction: costs gas
+
+mintingFinished() returns (bool)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Checks if minting has been disabled.
+    Call: free
+
+hasRole(address addr, string roleName) returns (bool)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Check if the addr has the role specified. Can be used to check if an address has the role "minter" for example.
+    Call: free
+
+checkRole(address addr, string roleName)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Reverts if the addr specified does not have the role specified.
+    Call: free
+
+
+*********************************
+Initial Token Sale Smart Contract
+*********************************
+
+The initial token sale smart contract can be used to purchase Devise tokens for use in the rental smart contract.
+
+This contract will be active for a limited period of time.
+
+
+Buying Tokens
+=============
+
+buyTokens(address beneficiary)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Send ethers to this function to buy tokens, and transfer them to the beneficiary address specified.
+    The minimum quantity of micro DVZ that can be purchased is the equivalent of 1 month's rent per the rental contract.
+    Caution: make sure you have access to the beneficiary address specified. There is no way to recover tokens sent to the wrong address.
+    Transaction: costs gas
+
+getCurrentRate() returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Returns the rate of tokens per wei at the present time (1 ether	== 1e18 wei)
+    Call: free
+
+remainingTokens() returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Shows the number of micro DVZ minted still available for sale
+    Call: free
+
+hasClosed() returns (bool)
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Returns true if the initial token sale has ended
+    Call: free
+
+Miscellaneous Functions
+=======================
+
+token() returns (address)
+^^^^^^^^^^^^^^^^^^^^^^^^^
+    The address of the token contract
+    Call: free
+
+tokenWallet() returns (address)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    The wallet from which this contract sells tokens
+    Call: free
+
+openingTime() returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    The start timestamp of the initial token sale
+    Call: free
+
+closingTime() returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    The ending timestamp of the initial token sale
+    Call: free
+
+initialRate() returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Number of tokens a buyer gets per wei at the start of the crowdsale
+    Call: free
+
+finalRate() returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Number of tokens a buyer gets per wei at the end of the crowdsale
+    Call: free
+
+weiRaised() returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+    The total number of wei raised during the sale
+    Call: free
+
+
+***************************************
+Devise Blockchain Rental Smart Contract
+***************************************
+The steps required to lease access to the Devise blockchain are as follows:
+
+#. Create an Ethereum account and fund it with ether.
+#. Buy Devise tokens through the initial token sale contract or through an exchange.
+#. Provision your tokens into the Devise rental contract.
+#. Call the smart contract's leaseAll function to begin your data lease.
+#. (Optionally) designate a non wallet address to receive data on your behalf. We call this the beneficiary.
+#. Generate your signed API urls using the beneficiary's private key to download the leased data from `our Web API <5.-API-Specification>`_.
+
+
+Accounting Related Operations (Provision, Balance, Withdraw)
+============================================================
+In order to access the Devise blockchain, clients are required to have a sufficiently funded escrow account held by the rental smart account. This account is used to collect rent, determine if a client can honor a bid, and determine whether a client should have access to historical data.
+
+Escrow accounts can be provisioned and withdrawn without restriction, and no overdraft is allowed.
+
+provision(uint amount)
+^^^^^^^^^^^^^^^^^^^^^^
+    This function provisions Devise tokens into your escrow account from the signing Ethereum account/wallet.
+    Transaction: costs gas
+
+withdraw(uint amount)
+^^^^^^^^^^^^^^^^^^^^^
+    This function is used to withdraw unused Devise tokens from your escrow account and transfer them back to your signing Ethereum account/wallet.
+    Transaction: costs gas
+
+getAllowance() returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Returns the unused token balance in your escrow account.
+    Call: free
+
+getClientSummary(address _client) returns (address, uint, uint, bool, bool)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Get the account summary of the given client address. The returned fields are: beneficiary address, allowance, lease term paid, power user status, historical data access.
+    Call: free
+
+
+Auction Related Operations
+==========================
+
+getRentPerSeatCurrentTerm() returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Returns the current term's rent per seat in micro DVZ. The rent per seat is determined as the auction price at the beginning of the term multiplied by the total incremental usefulness of the blockchain at the start of the current lease term.
+    Call: free
+
+getIndicativeRentPerSeatNextTerm() returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Returns the indicative rent per seat in the following rental term in micro DVZ, if the auction were to stop now. The indicative rent per seat is determined as the current indicative auction price multiplied by the current total incremental usefulness of the blockchain.
+    Call: free
+
+getTotalIncrementalUsefulness() return (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Get the current total incremental usefulness of the blockchain. Since solidity lacks a float type, divide this number by 1000000 to get the floating point value used for price calculation
+    Call: free
+
+getSeatsAvailable() returns (uint numSeats)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Returns the number of seats available in the current term if any.
+    Call: free
+
+totalSeats() returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    The total number of seats that can be rented per lease term.
+    Call: free
+
+minimumPricePerBit() returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    The global minimum price per unit of incremental usefulness and per seat. Bids lower than this price will not be accepted.
+    Call: free
+
+getTotalIncrementalUsefulness() return(uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Returns the current total incremental usefulness of the chain (times 1,000,000 since solidity lacks a float type).
+    Call: free
+
+getSeatsCurrentTerm() returns (uint numSeats)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Returns the number of seats currently held by the client for the current lease term.
+    Call: free
+
+getSeatsNextTerm() returns (uint numSeats)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Returns the number of seats expected to be held by the calling client for the next lease term given the current incremental usefulness and bids.
+    Call: free
+
+getHighestBidder() returns (clientAddress, seats, limitPrice)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Get the address of the highest bidder in the current price auction.
+    Call: free
+
+getNextHighestBidder(address _client) returns (clientAddress, seats, limitPrice)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Get the address of the highest bidder after the specified address in the current price auction.
+    Call: free
+
+leaseAll(uint limitPrice, uint8 seats)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Use this function to bid for a number of seats for the next lease term. If seats are available in the current term, and the bid is higher than the current term price, prorated dues for the current term are charged and immediate access to the blockchain is granted to the client.
+
+    You must maintain a sufficient escrow balance to cover your bid in order to participate in the auction process.
+
+    You can read more about the auction rules and logic at our `Auction Specification <3.-Auction-Specification>`_ page.
+
+    The limitPrice is in micro DVZ.
+    Transaction: costs gas
+
+
+API and Data Access Operations
+==============================
+
+designateBeneficiary(address beneficiary)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Set or change the address used to access the data through the API.
+    Transaction: costs gas
+
+getBeneficiary() returns (address)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Get the address currently entitled to retrieve the leased data (if any) on your behalf (defaults to current address).
+    Call: free
+
+applyForPowerUser()
+^^^^^^^^^^^^^^^^^^^
+    Apply for power user privileges. Power user status is currently used to gain access to historical data and will also grant access to power-user only tools and utilities in the near future.
+    Must maintain a minimum token allowance equivalent to one month's rent.
+    Transaction: costs gas
+
+isPowerUser() returns bool
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Checks if you currently have power user privileges.
+    Call: free
+
+requestHistoricalData()
+^^^^^^^^^^^^^^^^^^^^^^^
+    Gain authorization to access historical data. This function should be successfully called at least once before `our cryptographic web API <5.-API-Specification>`_ can provide the calling client with historical data. Although historical data is free, the calling client must have at least one month rent worth of DVZ in his/her escrow account to be granted access to historical data.
+    Transaction: costs gas
+
+getNumberOfRenters() returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Get the number of active clients in the current term. These are clients currently entitled to the leased data.
+    Call: free
+
+getRenter(uint index) returns (address)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Get the active clients at index i. Use this and getNumberOfRenters above to list all current clients.
+    Call: free
+
+getNumberOfStrategies() returns (uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Get the number of unique hashes in the blockchain making up the current total incremental usefulness.
+    Call: free
+
+getStrategy(uint index) returns (string, string, uint)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Get the hash at index. Use this along with the method above to get all the hashes in the blockchain and each hash's incremental usefulness.
+    Call: free
+
+Master Node Operations
+======================
+
+addStrategy(string hash, uint incrementalUsefulness)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Adds a lepton that passed the incremental usefulness test to the chain.
+    Transaction: costs gas
+
+Owner Operations
+================
+setHistoricalDataFee(uint256 amount)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Used by the owner to set the fee (if any) charged to gain access to the historical data archives. Historical data are currently free of charge.
+
+setPowerUserClubFee(uint256 amount)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Used by the owner to set the fee (if any) charged to gain power user privileges. The power user privilege is currently free of charge.
+
+setPowerUserMinimum(uint256 amount)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Used by the owner to set the minimum escrow token balance that needs to be maintained by clients to keep their power user status.
+
+setUsefulnessBaseline(uint8 baseline)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Used by the owner to change the number of decimals (precision) of the incremental usefulness.
+
+setMinimumPricePerBit(uint256 amount)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Used by the owner to change the global minimum price per unit of incremental usefulness and per seat.
+
+setTotalSeats(uint8 max)
+^^^^^^^^^^^^^^^^^^^^^^^^
+    Used by the owner to change the total number of seats that can be rented per lease term.
+
+setMaxSeatPercentage(uint256 maxPct)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Used by the owner to change the percentage of seats that a single client can rent per lease term.
+
+setEscrowWallet(address addr)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Used by the owner to change the address of the escrow wallet.
+
+setRevenueWallet(address addr)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Used by the owner to change the address of the revenue wallet.
+

@@ -1,0 +1,42 @@
+###########################################
+How Does Devise Relate To Pit.AI's Mission?
+###########################################
+
+.. contents:: Table of Contents
+
+**********************************************
+Solving Intelligence for Investment Management
+**********************************************
+
+Our mission at Pit.AI Technologies is to *solve intelligence for investment management*. 
+
+We break this down into three independent but equally important problems: building the *eyes of our AI*, building the *brain of our AI*, and building an *AI fund manager*.
+
+The Eyes of Our AI Traders
+==========================
+
+The goal here is to aggregate as much price sensitive data as possible into low dimensional features that are as useful for finding investment opportunities as the original raw data. This is so that we may empower our AI with as much price sensitive information as a human Quant would have access to, but without overwhelming our AI computationally. Said differently, we are bridging the information gap between humans (Quants) and our AI, under a feature budget constraint.
+
+The best analogy is how we make sense of images. Images are made of pixels, yet when the human brain attempts to make sense of charts on a Bloomberg terminal, or news articles online, it does not make sense of pixels individually, which would be computationally impractical. Instead, the human brain makes sense of features/representations such as curves, levels, shapes, faces, sentiment in a text, etc.
+
+
+The Brain of Our AI Traders 
+===========================
+
+The objective here is to continuously learn from the features coming out of the eyes of our AI, trading strategies that perform as closely as possible to a set of user-specified performance criteria such as Sharpe ratio, annualized return, maximum drawdown etc. 
+
+The outputs of this stage are trading strategies whose number keeps growing over time. 
+
+
+The AI Fund Manager 
+===================
+
+The goal of the AI fund manager is to dynamically optimize capital allocation across strategies found by our AI traders.
+
+****************************************
+Connecting the Brain of Our AI to Devise
+****************************************
+
+We have a working solution to each of the three problems! 
+
+All leptons on the devise blockchain are mined using the features coming out of the eyes of our AI, and leptons mined by Pit.AI Technologies come from the brain of our AI.
