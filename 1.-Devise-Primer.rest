@@ -548,23 +548,23 @@ Mining Devise leptons is currently restricted to Pit.AI Technologies, and will b
 
 .. [#] These compressed representations are the result of ongoing ML research at Pit.AI Technologies to empower our AI to have access to as much price-sensitive information as human quants, without overwhelming our AI computationally. These are not alpha signals, but rather compressed versions of data that can be used to build alpha signals, where the compression preserves the extent to which alpha signals can be built and their quality. For more information, checkout `how Devise relates to our mission`_.
 
-.. _`yellow paper`: https://github.com/pitaitechnologies/Devise/blob/master/yellow_paper.pdf
+.. _`yellow paper`: https://github.com/devisechain/Devise/blob/master/yellow_paper.pdf
 
-.. _`API specification`: https://github.com/pitaitechnologies/Devise/wiki/5.-API-Specification
+.. _`API specification`: https://github.com/devisechain/Devise/wiki/5.-API-Specification
 
-.. _`trading specification`: https://github.com/pitaitechnologies/Devise/wiki/4.-Trading-Specification
+.. _`trading specification`: https://github.com/devisechain/Devise/wiki/4.-Trading-Specification
 
-.. _`auction specification`: https://github.com/pitaitechnologies/Devise/wiki/3.-Auction-Specification
+.. _`auction specification`: https://github.com/devisechain/Devise/wiki/3.-Auction-Specification
 
-.. _`smart contracts specification`: https://github.com/pitaitechnologies/Devise/wiki/6.-Smart-Contracts-Specification
+.. _`smart contracts specification`: https://github.com/devisechain/Devise/wiki/6.-Smart-Contracts-Specification
 
-.. _`security best practices`: https://github.com/pitaitechnologies/Devise/wiki/7.-Security-Best-Practices
+.. _`security best practices`: https://github.com/devisechain/Devise/wiki/7.-Security-Best-Practices
 
-.. _`how Devise relates to our mission`: https://github.com/pitaitechnologies/Devise/wiki/2.-Devise-and-Our-Mission
+.. _`how Devise relates to our mission`: https://github.com/devisechain/Devise/wiki/2.-Devise-and-Our-Mission
 
 .. _Pyenv: https://github.com/pyenv/pyenv
 
-.. _Dockerfile: https://github.com/pitaitechnologies/Devise/blob/master/python/Dockerfile
+.. _Dockerfile: https://github.com/devisechain/Devise/blob/master/python/Dockerfile
 
 .. _Trezor: https://trezor.io/
 

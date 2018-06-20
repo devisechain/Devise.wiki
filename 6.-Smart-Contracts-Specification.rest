@@ -8,7 +8,7 @@ All functionalities described on this page are available from the :code:`devise`
 
     $ pip install devise
 
-For more details on how to use the :code:`devise` Python package, we invite you to read our `Devise Primer <https://github.com/pitaitechnologies/Devise/wiki/1.-Devise-Primer>`_.
+For more details on how to use the :code:`devise` Python package, we invite you to read our `Devise Primer <https://github.com/devisechain/Devise/wiki/1.-Devise-Primer>`_.
 
 This page is provided for users who would prefer interacting with deployed smart contracts directly or in a different programming language.
 
