@@ -265,7 +265,7 @@ and if we were to sell it, we would obtain returns
 |  20180614  |r\ :sub:`5`\ :sup:`s` = -r\ :sub:`5`\ :sup:`b`|
 +------------+----------------------------------------------+
 
-Thus, from an investment perspective, following (resp. betting against) the investment decisions made by the lepton is virtually equivalent to buying (resp. selling) an exchange-traded asset with identical returns time series r\ :sub:`i`\ :sup:`b` = r\ :sub:`i1` w\ :sub:`i1` + ... + r\ :sub:`i4` w\ :sub:`i4``. 
+Thus, from an investment perspective, following (resp. betting against) the investment decisions made by the lepton is virtually equivalent to buying (resp. selling) an exchange-traded asset with identical returns time series (r\ :sub:`i`\ :sup:`b`) = (r\ :sub:`i1` w\ :sub:`i1` + ... + r\ :sub:`i4` w\ :sub:`i4`). 
 
 Assuming that all assets that have identical (net) returns time series are identical for investment purposes, we identify the aforementioned virtual exchange-traded asset to the lepton, and simply say buying/selling leptons.
 
