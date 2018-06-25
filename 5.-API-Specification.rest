@@ -1,3 +1,13 @@
+All functionalities described on this page are available from the :code:`devise` Python package, which can be installed from PyPI
+
+.. code-block:: text
+
+    $ pip install devise
+
+For more details on how to use the :code:`devise` Python package, we invite you to read our `Devise Primer <https://github.com/devisechain/Devise/wiki/1.-Devise-Primer>`_.
+
+This page is provided for users who would prefer interacting with our cryptographic API directly or in a different programming language.
+
 ###############################
 Cryptographic API Specification
 ###############################
@@ -9,17 +19,6 @@ These include ongoing portfolio weights updates, historical portfolio weights, a
 In a nutshell, like any web API, you need to tell us who you are, and what want, and our API needs to confirm that you are who you claim to be and that you are authorized to get what you want.
 
 Our API is somewhat different in that it is *anonymous* and *cryptographic*. You are required to tell us who you are by using an Ethereum address, our API confirms your identity by using cryptographic signatures, and checks whether you are entitled to requested data by inspecting our deployed rental smart contract. Crucially, no information pertaining to your real-life identity or affiliations is ever collected. 
-
-
-All functionalities described on this page are available from the :code:`devise` Python package, which can be installed from PyPI
-
-.. code-block:: text
-
-    $ pip install devise
-
-For more details on how to use the :code:`devise` Python package, we invite you to read our `Devise Primer <https://github.com/devisechain/Devise/wiki/1.-Devise-Primer>`_.
-
-This page is provided for users who would prefer interacting with our cryptographic API directly or in a different programming language.
 
 
 .. contents:: Table of Contents
