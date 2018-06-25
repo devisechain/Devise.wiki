@@ -102,7 +102,7 @@ Buying a lepton is done by following its investment decisions. It entails three 
 
 #. Flatening all positions to exit the lepton position.
 
-To complete Step 1, throughout the trading day on Monday 11th June 2018, we should be targetting the allocation
+To complete Step 1, throughout the trading day on Monday 11th June 2018, we should be targeting the allocation
 
 +------------+------------+------------+------------+-----------+
 |    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F | CME_C_1_F |
