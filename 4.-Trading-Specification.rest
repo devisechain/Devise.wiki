@@ -145,7 +145,7 @@ This needs to be repeated every day until, on Monday 17th June 2018, we flatten 
 
 At What Price?
 ^^^^^^^^^^^^^^
-As always, it is impossible to guarantee order completion and average price. For that reason, we provide backtesting data under two delayed execution assumptions in the **Understanding Historical Returns** section below.
+As always, it is impossible to simultaneously guarantee order completion and average price. For that reason, we provide backtesting data under two delayed execution assumptions in the **Understanding Historical Returns** section below.
 
 Assumption 1: we assume that we will execute all trades at the open price of the trading day following receipt of the update. We call this entry point :code:`o1`.
 
