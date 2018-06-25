@@ -110,7 +110,7 @@ To complete Step 1, throughout the trading day on Monday 11th June 2018, we shou
 |  20180608  |     0.1    |     0.4    |    -0.3    |   -0.2    |
 +------------+------------+------------+------------+-----------+
 
-which is last known at the time. To do so, he/she needs to:
+which is the last decision made by the lepton at the time. To do so, he/she needs to:
 
 * Buy 1,000,000 USD of soybean front-month futures, 
 
