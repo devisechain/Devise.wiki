@@ -89,10 +89,10 @@ The auction price for the current term and the indicative auction price for the 
     devise_client = DeviseClient(account='0xd4a6B94E45B8c0185...')
 
     # Retrieve current term rent per seat and per unit of total incremental usefulness.
-    current_term_price = devise_client.price_per_bit_current_term()
+    current_term_price = devise_client.price_per_bit_current_term
 
     # Retrieve next term indicative rent per seat and per unit of total incremental usefulness.
-    next_term_indicative_price = devise_client.indicative_price_per_bit_next_term()
+    next_term_indicative_price = devise_client.indicative_price_per_bit_next_term
 
 The monthly rent per seat for the current term and the indicative rent per seat for the following term can be retrieved by running
 
@@ -103,10 +103,10 @@ The monthly rent per seat for the current term and the indicative rent per seat 
     devise_client = DeviseClient(account='0xd4a6B94E45B8c0185...')
 
     # Retrieve current term rent per seat and per unit of total incremental usefulness.
-    current_term_rent = devise_client.rent_per_seat_current_term()
+    current_term_rent = devise_client.rent_per_seat_current_term
 
     # Retrieve next term indicative rent per seat and per unit of total incremental usefulness.
-    next_term_indicative_rent = devise_client.indicative_rent_per_seat_next_term()
+    next_term_indicative_rent = devise_client.indicative_rent_per_seat_next_term
 
 
 To retrieve the list of all leptons currently on the Devise blockchain and the incremental usefulness each added to the chain when it was found, run
