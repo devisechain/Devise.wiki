@@ -276,7 +276,7 @@ Like exchange-traded assets, leptons can be bought, sold, ignored, and a combina
 
 Leptons on the Devise blockchain differ from exchange-traded assets in that they are engineered to make it easier for investment managers to look for alpha/mispricings. 
 
-Like electrons, exchanged-traded symbols are very easy to access but carry less (alpha-revealing) information or weight. Like tauons and muons, leptons on the Devise blockchain are (tradeable representations of financial markets that are) much harder to find, but are a lot more (alpha-revealing) information heavy.
+Like electrons, exchanged-traded symbols are very easy to access but carry less (alpha-revealing) information or weight. Like tauons and muons, leptons on the Devise blockchain are (tradeable representations of financial markets that are) much harder to find, but are a lot more (alpha-revealing information) heavy.
 
 
 ********************************
