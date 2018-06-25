@@ -124,7 +124,7 @@ All amounts are USD exposure; the exact number of contracts we need to buy/sell 
 
 Unlike assets that can be own, which require a single transaction to be bought, to buy a Devise lepton, we need to make sure to closely follow all portfolio updates made by the lepton from this point until we flatten your positions.
 
-The following day (on Tuesday 12th June 2018), a new portfolio update has become available (by 7AM ET), so we need to rebalance our portfolio to the allocation 
+The following day (on Tuesday 12th June 2018), a new portfolio update is available (by 7AM ET), so we need to rebalance our portfolio to the allocation 
 
 +------------+------------+------------+------------+-----------+
 |    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F | CME_C_1_F |
