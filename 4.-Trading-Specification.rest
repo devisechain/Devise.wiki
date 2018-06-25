@@ -120,7 +120,7 @@ which is the last decision made by the lepton at the time. To do so, we need to:
 
 * Short-Sell 2,000,000 USD worth of corn front-month futures.
 
-All amounts are in USD exposure, and the exact number of contracts we need to buy depends on the price of the future contract and contract specifications.
+All amounts are USD exposure; the exact number of contracts we need to buy/sell in each transaction depends on the price of the future contract and contract specifications.
 
 Unlike assets that can be own, which require a single transaction to be bought, to buy a Devise lepton, we need to make sure to closely follow all portfolio updates made by the lepton from this point until we flatten your positions.
 
