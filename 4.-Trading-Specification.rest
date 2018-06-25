@@ -68,7 +68,7 @@ For instance, the portfolio weight
 |  20180608  |     0.1    |     0.4    |     -0.3    |    -0.2    |
 +------------+------------+------------+-------------+------------+
 
-means that, at the end of the trading date 20180608, the associated lepton decided that its target portfolio should consist of **10% long** of soybean front-month futures, **40% long** of British pound front-month futures, **30% short** of 30 year US treasury bond front-month futures, and **20% short** of corn front-month futures, where percentages represent dollar exposure per unit of capital.
+means that, at the end of the trading day 20180608, the associated lepton decided that its target portfolio should consist of **10% long** of soybean front-month futures, **40% long** of British pound front-month futures, **30% short** of 30 year US treasury bond front-month futures, and **20% short** of corn front-month futures, where percentages represent dollar exposure per unit of capital.
 
 Buying Leptons
 ~~~~~~~~~~~~~~
