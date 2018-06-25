@@ -94,7 +94,7 @@ Let's reuse our example above:
 
 What To Trade?
 ^^^^^^^^^^^^^^
-Buying a lepton is done following its investment decisions. It entails three steps:
+Buying a lepton is done by following its investment decisions. It entails three steps:
 
 #. Entering into the position,
 
