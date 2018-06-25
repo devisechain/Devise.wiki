@@ -112,15 +112,15 @@ To complete Step 1, throughout the trading day on Monday 11th June 2018, we shou
 
 which is the last decision made by the lepton at the time. To do so, we need to:
 
-* Buy 1,000,000 USD of soybean front-month futures, 
+* Buy 1,000,000 USD worth of soybean front-month futures, 
 
-* Buy 4,000,000 USD of British pound front-month futures,
+* Buy 4,000,000 USD worth of British pound front-month futures,
 
-* Short-Sell 3,000,000 USD of 30 year US treasury bond front-month futures,
+* Short-Sell 3,000,000 USD worth of 30 year US treasury bond front-month futures,
 
-* Short-Sell 2,000,000 USD of corn front-month futures.
+* Short-Sell 2,000,000 USD worth of corn front-month futures.
 
-All amounts are in USD exposure, and the exact number of contracts we need to buy depends on the price of the future contract, and contract specifications.
+All amounts are in USD exposure, and the exact number of contracts we need to buy depends on the price of the future contract and contract specifications.
 
 Unlike assets that can be own, which require a single transaction to be bought, to buy a Devise lepton, we need to make sure to closely follow all portfolio updates made by the lepton from this point until we flatten your positions.
 
