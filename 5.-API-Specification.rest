@@ -12,13 +12,13 @@ This page is provided for users who would prefer interacting with our cryptograp
 Cryptographic API Specification
 ###############################
 
-The Devise cryptographic API enables anonymous access to trading data associated to leptons on the Devise blockchain. 
+The Devise cryptographic API enables anonymous access to trading data associated to leptons on the Devise blockchain.
 
 These include ongoing portfolio weights updates, historical portfolio weights, and historical returns of all leptons on the Devise blockchain.
 
 In a nutshell, like any web API, you need to tell us who you are, and what want, and our API needs to confirm that you are who you claim to be and that you are authorized to get what you want.
 
-Our API is somewhat different in that it is *anonymous* and *cryptographic*. You are required to tell us who you are by using an Ethereum address, our API confirms your identity by using cryptographic signatures, and checks whether you are entitled to requested data by inspecting our deployed rental smart contract. Crucially, no information pertaining to your real-life identity or affiliations is ever collected. 
+Our API is somewhat different in that it is *anonymous* and *cryptographic*. You are required to tell us who you are by using an Ethereum address, our API confirms your identity by using cryptographic signatures, and checks whether you are entitled to requested data by inspecting our deployed rental smart contract. Crucially, no information pertaining to your real-life identity or affiliations is ever collected.
 
 
 .. contents:: Table of Contents
@@ -32,39 +32,39 @@ The address corresponds to the beneficiary or client address as designated in th
 
 The signature is the `Keccak-256 hash <https://keccak.team/keccak.html>`_ of the query string, signed using a `secp256k1 ECDSA (Elliptic-Curve Digital Signature Algorithm) <http://www.secg.org/sec2-v2.pdf>`_ private key.
 
-To generate the signature for the following request query string: 
+To generate the signature for the following request query string:
 
 .. code-block:: text
 
-    /v1/latest_weights?address=0x480b11389e193466577a0a6401e63fe35a039326
+    /v1/devisechain/latest_weights?address=0x480b11389e193466577a0a6401e63fe35a039326
 
 
-1. Sort the request parameters in the query string by key. In our case :code:`address` is the only parameter so the query is unchanged: 
+1. Sort the request parameters in the query string by key. In our case :code:`address` is the only parameter so the query is unchanged:
 
 .. code-block:: text
 
-    /v1/latest_weights?address=0x480b11389e193466577a0a6401e63fe35a039326
+    /v1/devisechain/latest_weights?address=0x480b11389e193466577a0a6401e63fe35a039326
 
 2. Generate the Keccak-256 hash of the following string
 
 .. code-block:: python
-    
+
     "\\x19Ethereum Signed Message:\\n" + query_string_length + query_string
 
-In our case, 
+In our case,
 
 .. code-block:: text
 
-    \\x19Ethereum Signed Message:\\n69/v1/latest_weights?address=0x480b11389e193466577a0a6401e63fe35a039326
+    \\x19Ethereum Signed Message:\\n69/v1/devisechain/latest_weights?address=0x480b11389e193466577a0a6401e63fe35a039326
 
-gives us the hash 
+gives us the hash
 
 .. code-block:: text
 
     1c834b12e58981f3e2787dc414ff53ae613b2269cb3fa21640a9cdb5c68f1713
 
 
-3. Sign the Keccak-256 hash with your private key to get a signature (in hexadecimal notation), for example: 
+3. Sign the Keccak-256 hash with your private key to get a signature (in hexadecimal notation), for example:
 
 .. code-block:: text
 
@@ -74,7 +74,7 @@ gives us the hash
 
 .. code-block:: text
 
-    https://api.pit.ai/v1/latest_weights?address=0x480b11389e193466577a0a6401e63fe35a039326&signature=0xa4e366698e05...
+    https://api.devisechain.org/v1/devisechain/latest_weights?address=0x480b11389e193466577a0a6401e63fe35a039326&signature=0xa4e366698e05...
 
 Signing Code Examples
 =====================
@@ -116,7 +116,7 @@ The three endpoints below return archives of comma separated values files (CSV).
 
 See the full `trading specifications <4.-Trading-Specification>`_ for more details.
 
-Latest Weights: /v1/latest_weights
+Latest Weights: /v1/devisechain/latest_weights
 ==================================
 Parameters:
     :code:`address`: the address of the beneficiary entitled to a seat on the Devise blockchain, as per the rental smart contract.
@@ -126,26 +126,26 @@ Use this endpoint to download the latest available weights. The downloaded file 
 Leptons on the Devise blockchain produce weights on a daily basis. New weights become available on the API by 7:00AM ET.
 
 
-Historical Weights: /v1/historical_weights
+Historical Weights: /v1/devisechain/historical_weights
 ==========================================
 Parameters:
     :code:`address`: the address of the beneficiary authorized to download historical data, as per the rental smart contract.
 
-Use this endpoint to download the time series of portfolio weights leptons on the Devise blockchain would have produced in the past. The downloaded file will be a tar archive containing multiple comma separated files. Each file is named after a lepton, and contains the full portfolio weights time series for the corresponding lepton. 
+Use this endpoint to download the time series of portfolio weights leptons on the Devise blockchain would have produced in the past. The downloaded file will be a tar archive containing multiple comma separated files. Each file is named after a lepton, and contains the full portfolio weights time series for the corresponding lepton.
 
 Historical data are delayed by a month.
 
 
-Historical Rerturns: /v1/historical_returns
+Historical Rerturns: /v1/devisechain/historical_returns
 ===========================================
 Parameters:
     :code:`address`: the address of the beneficiary authorized to download historical data, as per the rental smart contract.
 
-    :code:`entry_point`: one of :code:`o1` and :code:`c1`. 
+    :code:`entry_point`: one of :code:`o1` and :code:`c1`.
 
 Use this endpoint to download the time series of daily returns of leptons on the Devise blockchain. The downloaded file will be a tar archive containing multiple comma separated files. Each file is named after a lepton, and contains the full returns time series for the corresponding lepton and entry point.
 
-Entry points are assumptions on when received portfolio weights updates are acted on, and what price is used to mark leptons to market. 
+Entry points are assumptions on when received portfolio weights updates are acted on, and what price is used to mark leptons to market.
 
 :code:`o1` assumes portfolio updates are acted on at or around the following exchange open, and the corresponding open price is used as reference price.
 
@@ -159,7 +159,7 @@ Historical data are delayed by a month.
 Utility Endpoints
 -----------------
 
-Continuous Symbol to Ticker Symbol: /v1/continous_to_ticker
+Continuous Symbol to Ticker Symbol: /v1/devisechain/continous_to_ticker
 ====================================
 Parameters:
     :code:`symbol`: symbol or list of symbols of continuous future contracts, as returned by a weights endpoint.
@@ -169,4 +169,3 @@ Parameters:
 This endpoint takes the custom/Devise symbol of a continuously adjusted future contract (as per downloaded weights), or a comma-separated list of thereof, and a timestamp, and returns the corresponding ticker symbol(s) at the specified time, taking into account contract depth (e.g. front-month) as well as adjustment method (e.g. first day of the delivery month) deduced from the continuous symbol.
 
 The exchange(s) on which the ticker symbol(s) trade(s) is/are also returned.
-
