@@ -235,6 +235,8 @@ A limited supply of Devise tokens (DVZ) will be available for purchase at a disc
 
 The ETH/DVZ rate will decrease linearly from 16,000 on Sunday, 1 July 2018 00:00:00 GMT to 8,000 on Monday, 1 October 2018 00:00:00 GMT.
 
+Our initial token sale requires all buyers to undergo KYC. Only whitelisted addresses can buy Devise tokens. To be whitelisted, send us an email at devise_beta@pit.ai.
+
 .. code-block:: python
 
     # Check your DVZ balance
