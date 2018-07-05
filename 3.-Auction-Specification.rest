@@ -16,7 +16,7 @@ All successful bidders always end up paying the same rent per seat.
 
 The rent charged to a successful bidder for a term is calculated as the product of the auction price, the total incremental usefulness of the Devise blockchain at the beginning of the term, and the number of seats attributed to the bidder.
 
-Bids submitted are automatically valid for all subsequent terms, until they are cancelled. However, clients whose escrow accounts aren't sufficiently funded to honour their bids will see their bids invalidated, and will loose access to the blockchain. Bids are cancelled by making a call to :code:`DeviseClient.cancel_bid`.
+Bids submitted are automatically valid for all subsequent terms, until they are cancelled. However, clients whose escrow accounts aren't sufficiently funded to honour their bids will see their bids invalidated, and will lose access to the blockchain. Bids are cancelled by making a call to :code:`DeviseClient.cancel_bid`.
 
 
 
