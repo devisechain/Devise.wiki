@@ -1,0 +1,121 @@
+##################
+Installation Guide
+##################
+
+The Devise Python package requires Python 3.5 or above and depends on cryptographic libraries for signing transactions and API requests. The following are platform specific installation steps starting from an empty environment.
+
+
+.. contents:: Table of Contents
+
+Docker
+======
+
+For server environments and Windows desktops, we provide a preconfigured Python 3 Docker image that includes the Devise python package.
+
+To install Docker for your platform, download and install Docker Community Edition `here <https://www.docker.com/community-edition#/download>`_. Once installed, you'll be able to run any Docker virtual machine, including ours, from the command line.
+
+The following command starts the Devise docker image, downloading it if necessary:
+
+.. code-block:: text
+
+    $ docker run -ti \
+          -p 127.0.0.1:3477:3477 \
+          -h localhost \
+          -v ~/.devise/:/home/ubuntu/.devise/ \
+          devisechain/python
+
+Running the command above will start an Ubuntu virtual machine with a working installation of the Devise python3 package, numpy, pandas and a Jupyter notebook server accessible at `http://localhost:3477/ <http://localhost:3477>`_ by default:
+
+.. code-block:: text
+
+    ...
+    [I 22:05:34.585 NotebookApp] Serving notebooks from local directory: /home/ubuntu/.devise/notebooks
+    [I 22:05:34.586 NotebookApp] 0 active kernels
+    [I 22:05:34.586 NotebookApp] The Jupyter Notebook is running at:
+    [I 22:05:34.586 NotebookApp] http://localhost:3477/
+
+Note: The -v [local path]:[docker machine path] option allows you to share directories between your host machine and the Docker virtual machine.
+
+On Linux hosts, if you wish to use a hardware wallet with your Docker virtual machine, you'll need to run the virtual machine in privileged mode:
+
+.. code-block:: text
+
+    $ docker run -ti \
+          --privileged
+          -p 127.0.0.1:3477:3477 \
+          -h localhost \
+          -v ~/.devise/:/home/ubuntu/.devise/ \
+          devisechain/python
+
+
+The Dockerfile for this image is available `here <https://github.com/devisechain/Devise/blob/master/python/Dockerfile>`_, and may be customized as needed.
+
+
+
+Linux (Ubuntu)
+==============
+
+On Ubuntu Linux 16.04 and above, you can install Python 3 and other required dependencies with the following command:
+
+1. Install python3 and other dependencies
+
+.. code-block:: text
+
+    $ sudo apt-get update && sudo apt-get install -y ca-certificates python3 python3-pip python3-pkgconfig libffi-dev dh-autoreconf libusb-1.0-0-dev libudev-dev
+
+2. Install devise from PyPi (preferrably in a `virtual environment <https://docs.python.org/3/library/venv.html>`_):
+
+.. code-block:: text
+
+    $ pip3 install devise
+
+Mac OSX
+=======
+
+By default, Mac OSX does not come with Python 3. The following steps install Python 3 and other dependencies required for the Devise Python package on OSX.
+
+Open the Terminal application and run the following commands:
+
+1. Install `HomeBrew, a package manager for OSX. <https://brew.sh/>`_
+
+.. code-block:: text
+
+    $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+
+2. Install Python 3 and required dependencies for Devise:
+
+.. code-block:: text
+
+    $ brew install python3 automake pkg-config libtool libffi gmp
+
+3. Install devise from PyPi (preferrably in a `virtual environment <https://docs.python.org/3/library/venv.html>`_):
+
+.. code-block:: text
+
+    $ pip3 install devise
+
+
+Troubleshooting
+===============
+
+If you've followed the steps above and run into problems installing from PyPi, please upgrade your setuptools and try again:
+
+.. code-block:: text
+
+  pip3 install setuptools -U
+  pip3 install devise
+
+Windows
+=======
+
+On Windows machines, we recommend running our (Ubuntu) Docker container image. We do not expect :code:`pip3 install devise` to work on Windows.
+
+Using PowerShell, the command to run is:
+
+.. code-block:: text
+
+    $ docker run --privileged -ti -v ~/.devise:/root/.devise -h localhost -p 127.0.0.1:3477:3477 devisechain/python
+
+This will setup an isolated Ubuntu environment including a Jupyter notebook server accessible at `http://localhost:3477/ <http://localhost:3477>`_ with python3 packages :code:`devise, numpy, pandas` already installed.
+
+Alternatively, you may customize our `Dockerfile <https://github.com/devisechain/Devise/blob/master/python/Dockerfile>`_ and run it locally.

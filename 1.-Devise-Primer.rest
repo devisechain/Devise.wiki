@@ -104,6 +104,7 @@ The simplest way to install the Devise repo is from PyPi:
 
     $ pip install devise
 
+Note: On Windows, we currently recommend using our preconfigured Docker image (see below)
 
 Alternatively, you may clone this repo and install it:
 
@@ -117,9 +118,11 @@ We also provide a Docker image on Docker hub for your convenience:
 
 .. code-block:: text
 
-    $ docker run -ti -v ~/.devise:/root/.devise:rw devisechain/python
+    $ docker run -ti -p 127.0.0.1:3477:3477 -h localhost -v ~/.devise/:/home/ubuntu/.devise/ devisechain/python
 
 The corresponding Dockerfile can be found in this repo under the python directory.
+
+For more detailed installation instructions, and for information on platform specific system dependencies, please consult our `Installation Guide <https://github.com/devisechain/Devise/wiki/8.-Installation-Guide>`_
 
 Interacting with Ethereum
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -384,7 +387,7 @@ A beneficiary account can be designated like so:
 
 Note that the beneficiary account is only allowed to make API requests on behalf of the paying account; it has no other privileges.
 
-There can only be one beneficiary per account, so once a beneficiary has been designated, the paying account can no longer make API requests, and the :code:`DeviseClient` used to make API requests should correspond to the address of the designated beneficiary. 
+There can only be one beneficiary per account, so once a beneficiary has been designated, the paying account can no longer make API requests, and the :code:`DeviseClient` used to make API requests should correspond to the address of the designated beneficiary.
 
 Whether a beneficiary was explicitly designated or not, the address authorized to make API requests on behalf of the paying account can be retrieved like so
 
@@ -544,7 +547,7 @@ Mining Devise leptons is currently restricted to Pit.AI Technologies, and will b
 
 .. [#] The name *devise* comes from the French for 'currency'.
 
-.. [#] The name *lepton* comes from the analogy with elementary particles of the same name, that are in the same (half-integer) spin class but have different masses. 
+.. [#] The name *lepton* comes from the analogy with elementary particles of the same name, that are in the same (half-integer) spin class but have different masses.
 
 .. [#] Strictly speaking, ticker symbols are (special kinds of) leptons in the Devise sense. That said, ticker symbols are to leptons in the Devise sense what electrons are to leptons in the particle physics sense: they are much easier to observe/access than other leptons, but carry the least weight in their respective lepton families.
 
