@@ -74,7 +74,7 @@ All bids are public, and can be retrieved by running
     # Retrieve all valid bids included in the auction for the following term
     valid_bids = devise_client.get_all_bidders(active=True)
 
-Outputs are lists of dictionaries of the form 
+Outputs are lists of dictionaries of the form
 
 :code:`{'address': '0xA1C2684B68A98c9636FC22F3B4E4332eF35A2408', 'limit_price': 1567, 'requested_seats': 1}`
 

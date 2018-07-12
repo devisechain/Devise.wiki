@@ -10,7 +10,7 @@ The Devise Python package requires Python 3.5 or above and depends on cryptograp
 Docker
 ======
 
-For server environments and Windows desktops, we provide a preconfigured Python 3 Docker image that includes the Devise python package.
+For server environments and Windows platforms (Windows 10 Pro and up), we provide a preconfigured Python 3 Docker image that includes the Devise python package.
 
 To install Docker for your platform, download and install Docker Community Edition `here <https://www.docker.com/community-edition#/download>`_. Once installed, you'll be able to run any Docker virtual machine, including ours, from the command line.
 
@@ -88,11 +88,21 @@ Open the Terminal application and run the following commands:
 
     $ brew install python3 automake pkg-config libtool libffi gmp
 
-3. Install devise from PyPi (preferrably in a `virtual environment <https://docs.python.org/3/library/venv.html>`_):
+3. Install devise from PyPi (preferably in a `virtual environment <https://docs.python.org/3/library/venv.html>`_):
 
 .. code-block:: text
 
     $ pip3 install devise
+
+
+Windows
+=======
+
+On Windows machines, you can install `python 3 <https://www.python.org/downloads/windows/>`_, and then install devise from PyPi in a command line terminal (preferably in a `virtual environment <https://docs.python.org/3/library/venv.html>`_):
+
+.. code-block:: text
+
+    > pip3 install devise
 
 
 Troubleshooting
@@ -105,17 +115,3 @@ If you've followed the steps above and run into problems installing from PyPi, p
   pip3 install setuptools -U
   pip3 install devise
 
-Windows
-=======
-
-On Windows machines, we recommend running our (Ubuntu) Docker container image. We do not expect :code:`pip3 install devise` to work on Windows.
-
-Using PowerShell, the command to run is:
-
-.. code-block:: text
-
-    $ docker run --privileged -ti -v ~/.devise:/root/.devise -h localhost -p 127.0.0.1:3477:3477 devisechain/python
-
-This will setup an isolated Ubuntu environment including a Jupyter notebook server accessible at `http://localhost:3477/ <http://localhost:3477>`_ with python3 packages :code:`devise, numpy, pandas` already installed.
-
-Alternatively, you may customize our `Dockerfile <https://github.com/devisechain/Devise/blob/master/python/Dockerfile>`_ and run it locally.
