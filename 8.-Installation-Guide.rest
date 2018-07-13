@@ -7,49 +7,14 @@ The Devise Python package requires Python 3.5 or above and depends on cryptograp
 
 .. contents:: Table of Contents
 
-Docker
-======
+Windows
+=======
 
-For convenience, we provide a preconfigured Python 3 Docker image that includes the Devise python package, and a Jupyter notebook server with pandas and numpy pre-installed.
-
-To install Docker for your platform, download and install Docker Community Edition `here <https://www.docker.com/community-edition#/download>`_; Windows users should kindly note that Docker Community Edition only supports Windows 10 Pro and up. Once installed, you'll be able to run any Docker virtual machine, including ours, from the command line.
-
-The following command starts the Devise docker image, downloading it if necessary:
+On Windows machines, you can install `python 3 <https://www.python.org/downloads/windows/>`_, and then install devise from PyPi in a command line terminal (preferably in a `virtual environment <https://docs.python.org/3/library/venv.html>`_):
 
 .. code-block:: text
 
-    $ docker run -ti \
-          -p 127.0.0.1:3477:3477 \
-          -h localhost \
-          -v ~/.devise/:/home/ubuntu/.devise/ \
-          devisechain/python
-
-Running the command above will start an Ubuntu virtual machine with a working installation of the Devise python3 package, numpy, pandas and a Jupyter notebook server accessible at `http://localhost:3477/ <http://localhost:3477>`_ by default:
-
-.. code-block:: text
-
-    ...
-    [I 22:05:34.585 NotebookApp] Serving notebooks from local directory: /home/ubuntu/.devise/notebooks
-    [I 22:05:34.586 NotebookApp] 0 active kernels
-    [I 22:05:34.586 NotebookApp] The Jupyter Notebook is running at:
-    [I 22:05:34.586 NotebookApp] http://localhost:3477/
-
-Note: The -v [local path]:[docker machine path] option allows you to share directories between your host machine and the Docker virtual machine.
-
-On Linux hosts, if you wish to use a hardware wallet with your Docker virtual machine, you'll need to run the virtual machine in privileged mode:
-
-.. code-block:: text
-
-    $ docker run -ti \
-          --privileged
-          -p 127.0.0.1:3477:3477 \
-          -h localhost \
-          -v ~/.devise/:/home/ubuntu/.devise/ \
-          devisechain/python
-
-
-The Dockerfile for this image is available `here <https://github.com/devisechain/Devise/blob/master/python/Dockerfile>`_, and may be customized as needed, for instance for server automation.
-
+    > pip3 install devise
 
 
 Linux (Ubuntu)
@@ -95,16 +60,6 @@ Open the Terminal application and run the following commands:
     $ pip3 install devise
 
 
-Windows
-=======
-
-On Windows machines, you can install `Python 3 <https://www.python.org/downloads/windows/>`_, and then install devise from PyPi in a command line terminal (preferably in a `virtual environment <https://docs.python.org/3/library/venv.html>`_):
-
-.. code-block:: text
-
-    > pip3 install devise
-
-
 Troubleshooting
 ===============
 
@@ -115,3 +70,46 @@ If you've followed the steps above and run into problems installing from PyPi, p
   pip3 install setuptools -U
   pip3 install devise
 
+
+Docker
+======
+
+For server environments and Windows platforms (Windows 10 Pro and up), we provide a preconfigured Python 3 Docker image that includes the Devise python package.
+
+To install Docker for your platform, download and install Docker Community Edition `here <https://www.docker.com/community-edition#/download>`_. Once installed, you'll be able to run any Docker virtual machine, including ours, from the command line.
+
+The following command starts the Devise docker image, downloading it if necessary:
+
+.. code-block:: text
+
+    $ docker run -ti \
+          -p 127.0.0.1:3477:3477 \
+          -h localhost \
+          -v ~/.devise/:/home/ubuntu/.devise/ \
+          devisechain/python
+
+Running the command above will start an Ubuntu virtual machine with a working installation of the Devise python3 package, numpy, pandas and a Jupyter notebook server accessible at `http://localhost:3477/ <http://localhost:3477>`_ by default:
+
+.. code-block:: text
+
+    ...
+    [I 22:05:34.585 NotebookApp] Serving notebooks from local directory: /home/ubuntu/.devise/notebooks
+    [I 22:05:34.586 NotebookApp] 0 active kernels
+    [I 22:05:34.586 NotebookApp] The Jupyter Notebook is running at:
+    [I 22:05:34.586 NotebookApp] http://localhost:3477/
+
+Note: The -v [local path]:[docker machine path] option allows you to share directories between your host machine and the Docker virtual machine.
+
+On Linux hosts, if you wish to use a hardware wallet with your Docker virtual machine, you'll need to run the virtual machine in privileged mode:
+
+.. code-block:: text
+
+    $ docker run -ti \
+          --privileged
+          -p 127.0.0.1:3477:3477 \
+          -h localhost \
+          -v ~/.devise/:/home/ubuntu/.devise/ \
+          devisechain/python
+
+
+The Dockerfile for this image is available `here <https://github.com/devisechain/Devise/blob/master/python/Dockerfile>`_, and may be customized as needed.

@@ -88,7 +88,7 @@ How Does it Work?
 
 We have built this package so that you may perform any Devise-related tasks in a few lines of Python code. From buying DVZ tokens with ETH in our initial token sale, to interacting with our deployed Ethereum rental smart contract (on-chain or off-chain), to interacting with our cryptographic API.
 
-All we ask of you is that you use Python 3. If you don't want to switch to Python 3, you might find Pyenv_ useful. We also provide a Dockerfile_ for your convenience.
+All we ask of you is that you use Python 3. If you don't want to switch to Python 3, you might find Pyenv_ useful.
 
 In all code snipets below :code:`python` and :code:`pip` are Python 3 equivalent. Replace with :code:`python3` and :code:`pip3` respectively if the :code:`python` alias maps to Python 2 on your machine.
 
@@ -112,14 +112,6 @@ Alternatively, you may clone this repo and install it:
     $ cd Devise/python
     $ pip install .
 
-We also provide a Docker image on Docker hub for your convenience:
-
-.. code-block:: text
-
-    $ docker run -ti -p 127.0.0.1:3477:3477 -h localhost -v ~/.devise/:/home/ubuntu/.devise/ devisechain/python
-
-The corresponding Dockerfile can be found in this repo under the python directory.
-
 For more detailed installation instructions, and for information on platform specific system dependencies, please consult our `Installation Guide <https://github.com/devisechain/Devise/wiki/8.-Installation-Guide>`_
 
 Interacting with Ethereum
@@ -136,11 +128,6 @@ Other operations need to change the state of our smart contracts, and consequent
 
 Any gas charged will be deducted from your account, and on-chain transactions will fail if your account does not have enough Ether. We provide the :code:`@costs_gas` decorator in Python to help you differentiate operations that cost gas from operations that are free.
 
-
-
-Working with Our Docker Image
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Our Docker image works out-of-the-box, and is provided mainly for server automation in safe environments. It only supports keyfiles and clear private keys for signing Ethereum transactions.
 
 
 Typical Workflow
@@ -566,8 +553,6 @@ Mining Devise leptons is currently restricted to Pit.AI Technologies, and will b
 .. _`how Devise relates to our mission`: https://github.com/devisechain/Devise/wiki/2.-Devise-and-Our-Mission
 
 .. _Pyenv: https://github.com/pyenv/pyenv
-
-.. _Dockerfile: https://github.com/devisechain/Devise/blob/master/python/Dockerfile
 
 .. _Trezor: https://trezor.io/
 
