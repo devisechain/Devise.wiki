@@ -19,7 +19,7 @@ Understanding Portfolio Weights
 Here is what a series of portfolio weights updates of a lepton over a week might look like
 
 +------------+------------+------------+-------------+------------+
-|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_FR | CME_C_1_FR |
+|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F | CME_C_1_F |
 +============+============+============+=============+============+
 |  20180608  |     0.1    |     0.4    |     -0.3    |    -0.2    |
 +------------+------------+------------+-------------+------------+
@@ -37,7 +37,7 @@ In this simplistic example we assume that the lepton only trade 4 assets so as t
 
 Asset Class
 ===========
-All leptons currently on the Devise blockchain are futures trading strategies. This is however not a set requirement, as the Devise marketplace can accommodate trading strategies trading on any exchange traded assets. 
+All leptons currently on the Devise blockchain are futures trading strategies. This is however not a set requirement, as the Devise marketplace can accommodate trading strategies trading on any exchange traded assets.
 
 Other asset classes will be considered in the future.
 
@@ -45,9 +45,9 @@ Ticker Symbols
 ==============
 All future contracts traded by leptons on the Devise blockchain are front-month, with rolling taking place on the first day of the delivery month. For backtesting, front-month contracts are adjusted using the backward-ratio method.
 
-Continuous symbols included in downloaded data take the form :code:`[CME|ICE|CBOE]_<Ticker Symbol>_1_F`. [CME|ICE|CBOE] corresponds to the exchange on which the contract trades, '1' stands for front-month, and 'F' stands for rolling on the first day of the month. 
+Continuous symbols included in downloaded data take the form :code:`[CME|ICE|CBOE]_<Ticker Symbol>_1_F`. [CME|ICE|CBOE] corresponds to the exchange on which the contract trades, '1' stands for front-month, and 'F' stands for rolling on the first day of the month.
 
-For instance, CME_BO_1_F is the soybean continuous future contract, ICE_BP_1_F is the British pound continuous future contract, CME_US_1_FR is the 30 year US treasury bond continuous future contract, and CME_C_1_FR is the corn continuous future contract trading on CME.
+For instance, CME_BO_1_F is the soybean continuous future contract, ICE_BP_1_F is the British pound continuous future contract, CME_US_1_F is the 30 year US treasury bond continuous future contract, and CME_C_1_F is the corn continuous future contract trading on CME.
 
 
 
@@ -60,10 +60,10 @@ How To Buy Or Sell Leptons?
 ========================
 Portfolio weights should be understood as the dollar exposures one should have in each exchange traded asset, long if the weight is positive and short otherwise, for 1 dollar of capital.
 
-For instance, the portfolio weight 
+For instance, the portfolio weight
 
 +------------+------------+------------+-------------+------------+
-|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_FR | CME_C_1_FR |
+|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F | CME_C_1_F |
 +============+============+============+=============+============+
 |  20180608  |     0.1    |     0.4    |     -0.3    |    -0.2    |
 +------------+------------+------------+-------------+------------+
@@ -72,7 +72,7 @@ means that, at the end of the trading day 20180608, the associated lepton decide
 
 Buying Leptons
 ~~~~~~~~~~~~~~
-Let's assume we would like to buy 10,000,000 USD worth of a lepton on Monday 11th June 2018, and hold our position until market open on Monday 17th June 2018. 
+Let's assume we would like to buy 10,000,000 USD worth of a lepton on Monday 11th June 2018, and hold our position until market open on Monday 17th June 2018.
 
 To do so, we need to have access to the latest target portfolio weights on Monday 11th June 2018, and all target portfolio weights updates until we exit our positions.
 
@@ -112,7 +112,7 @@ To complete Step 1, throughout the trading day on Monday 11th June 2018, we shou
 
 which is the last decision made by the lepton at the time. To do so, we need to:
 
-* Buy 1,000,000 USD worth of soybean front-month futures, 
+* Buy 1,000,000 USD worth of soybean front-month futures,
 
 * Buy 4,000,000 USD worth of British pound front-month futures,
 
@@ -124,7 +124,7 @@ All amounts are USD exposure; the exact number of contracts we need to buy/sell 
 
 Unlike assets that can be own, which require a single transaction to be bought, to buy a Devise lepton, we need to make sure to closely follow all portfolio updates made by the lepton from this point until we flatten your positions.
 
-The following day (on Tuesday 12th June 2018), a new portfolio update is available (by 7AM ET), so we need to rebalance our portfolio to the allocation 
+The following day (on Tuesday 12th June 2018), a new portfolio update is available (by 7AM ET), so we need to rebalance our portfolio to the allocation
 
 +------------+------------+------------+------------+-----------+
 |    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F | CME_C_1_F |
@@ -159,9 +159,9 @@ Selling Leptons
 ~~~~~~~~~~~~~~~
 Selling a lepton is done by buying the lepton whose portfolio weights are the opposite of those of the lepton we want to sell.
 
-For instance, let's assume we would like to sell 10,000,000 USD worth of the lepton above on Monday 11th June 2018, and hold our position until market open on Monday 17th June 2018. 
+For instance, let's assume we would like to sell 10,000,000 USD worth of the lepton above on Monday 11th June 2018, and hold our position until market open on Monday 17th June 2018.
 
-Recalling that the lepton that we want to **sell** has portfolio weights updates 
+Recalling that the lepton that we want to **sell** has portfolio weights updates
 
 +------------+------------+------------+------------+-----------+
 |    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F | CME_C_1_F |
@@ -196,7 +196,7 @@ it follows that we need to **buy** the lepton that has portfolio weights updates
 
 Why Use The Buy/Sell Terminology?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Let us generically denote 
+Let us generically denote
 
 +------------+------------+------------+------------+------------+
 |    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F |  CME_C_1_F |
@@ -249,7 +249,7 @@ The time series of returns (marked-to-market between two entry points) we would 
 |  20180614  |r\ :sub:`5`\ :sup:`b` = r\ :sub:`51` w\ :sub:`51` + ... + r\ :sub:`54` w\ :sub:`54`|
 +------------+-----------------------------------------------------------------------------------+
 
-and if we were to sell it, we would obtain returns 
+and if we were to sell it, we would obtain returns
 
 +------------+----------------------------------------------+
 |    Date    |                                              |
@@ -265,7 +265,7 @@ and if we were to sell it, we would obtain returns
 |  20180614  |r\ :sub:`5`\ :sup:`s` = -r\ :sub:`5`\ :sup:`b`|
 +------------+----------------------------------------------+
 
-Thus, from an investment perspective, following (resp. betting against) the investment decisions made by our lepton is virtually equivalent to buying (resp. selling) an exchange-traded asset with identical returns time series (r\ :sub:`i`\ :sup:`b`) = (r\ :sub:`i1` w\ :sub:`i1` + ... + r\ :sub:`i4` w\ :sub:`i4`). 
+Thus, from an investment perspective, following (resp. betting against) the investment decisions made by our lepton is virtually equivalent to buying (resp. selling) an exchange-traded asset with identical returns time series (r\ :sub:`i`\ :sup:`b`) = (r\ :sub:`i1` w\ :sub:`i1` + ... + r\ :sub:`i4` w\ :sub:`i4`).
 
 Assuming that all assets that have identical (net) returns time series are identical for investment purposes, we identify the aforementioned virtual exchange-traded asset to the lepton with identical time series of returns, and we simply say buying/selling leptons.
 
@@ -274,7 +274,7 @@ Alternating Between Buying and Selling Leptons
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Like exchange-traded assets, leptons can be bought, sold, ignored, and a combination of these across time. Choosing to buy, sell or ignore a specific lepton is ultimately the investment manager's responsibility, similarly to how he/she choose to buy, sell or ignored other assets.
 
-Leptons on the Devise blockchain differ from exchange-traded assets in that they are engineered to make it easier for investment managers to look for alpha/mispricings. 
+Leptons on the Devise blockchain differ from exchange-traded assets in that they are engineered to make it easier for investment managers to look for alpha/mispricings.
 
 Like electrons, exchanged-traded symbols are very easy to access but carry less (alpha-revealing) information or weight. Like `tauons <https://en.wikipedia.org/wiki/Tau_(particle)>`_ and `muons <https://en.wikipedia.org/wiki/Muon>`_, leptons on the Devise blockchain are (tradeable representations of financial markets that are) much harder to find, but are a lot more (alpha-revealing information) heavy.
 
