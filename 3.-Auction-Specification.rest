@@ -121,7 +121,7 @@ To retrieve the list of all leptons currently on the Devise blockchain and the i
     # Leptons are always returned in the order in which they were found.
     all_leptons = devise_client.get_all_leptons()
     all_lepton_hashes = [lepton['hash'] for lepton in all_leptons]
-    all_lepton_incremental_usefulness = [lepton['incremental_usefulness'] for lepton in all_leptons]
+    all_lepton_usefulnesses = [lepton['incremental_usefulness'] for lepton in all_leptons]
 
     # Retrieve the total usefulness.
     total_usefulness = devise_client.total_incremental_usefulness
