@@ -119,7 +119,7 @@ To retrieve the list of all leptons currently on the Devise blockchain and the i
 
     # Retrieve the list of all leptons currently on the Devise blockchain. 
     # Leptons are always returned in the order in which they were found.
-    all_leptons = devise_client.get_leptons()
+    all_leptons = devise_client.get_all_leptons()
 
 
 
