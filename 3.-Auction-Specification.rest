@@ -39,7 +39,7 @@ Objective
 =========
 Our auction algorithm aims at finding the fair value of the Devise blockchain to all investment managers, under the scarcity constraint that the number of investment managers authorized to access the Devise blockchain is capped.
 
-Specifically, the auction price per seat and per bit of incremental usefulness :math:`p^*` is the price that maximizes the total value of the Devise blockchain under the scarcity constraint that only 100 seats can be attributed at a time in any given term:
+Specifically, the auction price per seat and per bit of incremental usefulness :math:`p*` is the price that maximizes the total value of the Devise blockchain under the scarcity constraint that only 100 seats can be attributed at a time in any given term:
 
 .. image:: auction_price_optimization.png
    :width: 40%
@@ -119,7 +119,7 @@ To retrieve the list of all leptons currently on the Devise blockchain and the i
 
     # Retrieve the list of all leptons currently on the Devise blockchain. 
     # Leptons are always returned in the order in which they were found.
-    current_term_rent = devise_client.get_leptons()
+    all_leptons = devise_client.get_leptons()
 
 
 
