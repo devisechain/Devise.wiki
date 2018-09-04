@@ -4,9 +4,9 @@ How Does Devise Relate To Pit.AI's Mission?
 
 .. contents:: Table of Contents
 
-**********************************************
-Solving Intelligence for Investment Management
-**********************************************
+*********************************************************
+One Mission: Solve Intelligence for Investment Management
+*********************************************************
 
 Our mission at Pit.AI Technologies is to *solve intelligence for investment management*. In other words, we are building machine learning algorithms to automate all steps in the investment management process, from generating trading ideas to capital allocation.
 
@@ -33,9 +33,9 @@ The AI Fund Manager
 
 The goal of the AI fund manager is to dynamically optimize capital allocation across strategies found by our AI traders.
 
-****************************************
-Connecting the Brain of Our AI to Devise
-****************************************
+*****************
+Two Applications
+*****************
 
 We have a working solution for each of the three problems! 
 
