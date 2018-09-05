@@ -8,15 +8,15 @@ Auction Rules
 ****************
 Validity of Bids
 ****************
-Each bid submitted is considered to be the maximum price the bidder is willing to pay to access the Devise blockchain for a month, per seat, and per unit of total incremental usefulness.
+Each bid submitted is considered to be the maximum price the bidder is willing to pay to access the Devise alternative exchange for a month, per seat, and per unit of total incremental usefulness.
 
 All bids should be higher than the starting bid of 1,000 DVZ (per seat and per unit of total incremental usefulness), or will be rejected.
 
 All successful bidders always end up paying the same rent per seat.
 
-The rent charged to a successful bidder for a term is calculated as the product of the auction price, the total incremental usefulness of the Devise blockchain at the beginning of the term, and the number of seats attributed to the bidder.
+The rent charged to a successful bidder for a term is calculated as the product of the auction price, the total incremental usefulness of the Devise alternative exchange at the beginning of the term, and the number of seats attributed to the bidder.
 
-Bids submitted are automatically valid for all subsequent terms, until they are cancelled. However, clients whose escrow accounts aren't sufficiently funded to honour their bids will see their bids invalidated, and will lose access to the blockchain. Bids are cancelled by making a call to :code:`DeviseClient.cancel_bid`.
+Bids submitted are automatically valid for all subsequent terms, until they are cancelled. However, clients whose escrow accounts aren't sufficiently funded to honour their bids will see their bids invalidated, and will lose access to the alternative exchange. Bids are cancelled by making a call to :code:`DeviseClient.cancel_bid`.
 
 
 
@@ -37,9 +37,9 @@ Auction Algorithm
 
 Objective
 =========
-Our auction algorithm aims at finding the fair value of the Devise blockchain to all investment managers, under the scarcity constraint that the number of investment managers authorized to access the Devise blockchain is capped.
+Our auction algorithm aims at finding the fair value of the Devise alternative exchange to all investment managers, under the scarcity constraint that the number of investment managers authorized to access the Devise alternative exchange is capped.
 
-Specifically, the auction price per seat and per bit of incremental usefulness :math:`p*` is the price that maximizes the total value of the Devise blockchain under the scarcity constraint that only 100 seats can be attributed at a time in any given term:
+Specifically, the auction price per seat and per bit of incremental usefulness :math:`p*` is the price that maximizes the total value of the Devise alternative exchange under the scarcity constraint that only 100 seats can be attributed at a time in any given term:
 
 .. image:: auction_price_optimization.png
    :width: 40%
@@ -55,7 +55,7 @@ Priority
 ========
 Seats are (implicitly) attributed with a price and time priority. The time used is the time the bid was last modified.
 
-All seats requested by a bidder are always attributed before considering lower bids. This is to enforce meritocracy; clients who bid higher, and therefore we should think can get more out of the Devise blockchain, should be able to make Devise blockchain seats as scarce as they want.
+All seats requested by a bidder are always attributed before considering lower bids. This is to enforce meritocracy; clients who bid higher, and therefore we should think can get more out of the Devise alternative exchange, should be able to make Devise alternative exchange seats as scarce as they want.
 
 
 Dissecting an Auction
@@ -109,7 +109,7 @@ The monthly rent per seat for the current term and the indicative rent per seat 
     next_term_indicative_rent = devise_client.indicative_rent_per_seat_next_term
 
 
-To retrieve the list of all leptons currently on the Devise blockchain and the incremental usefulness each added to the chain when it was found, run
+To retrieve the list of all leptons currently on the Devise alternative exchange and the incremental usefulness each added to the chain when it was found, run
 
 .. code-block:: python
 
@@ -117,7 +117,7 @@ To retrieve the list of all leptons currently on the Devise blockchain and the i
     # Create a Devise client object to interact with our smart contracts and API.
     devise_client = DeviseClient(account='0xd4a6B94E45B8c0185...')
 
-    # Retrieve the list of all leptons currently on the Devise blockchain. 
+    # Retrieve the list of all leptons currently on the Devise alternative exchange. 
     # Leptons are always returned in the order in which they were found.
     all_leptons = devise_client.get_all_leptons()
     all_lepton_hashes = [lepton['hash'] for lepton in all_leptons]
