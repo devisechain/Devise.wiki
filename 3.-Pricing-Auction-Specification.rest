@@ -69,7 +69,7 @@ All bids are public, and can be retrieved by running
     # Retrieve all bids ever submitted. For each address, only the last bid submitted is returned.
     all_bids = devise_client.get_all_bidders(active=False)
 
-    # Retrieve all valid bids included in the auction for the following term
+    # Retrieve all valid bids included in the auction calculation for the following term.
     valid_bids = devise_client.get_all_bidders(active=True)
 
 Outputs are lists of dictionaries of the form
