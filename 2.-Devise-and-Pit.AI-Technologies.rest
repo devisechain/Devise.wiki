@@ -38,9 +38,9 @@ The goal of the AI fund manager is to dynamically optimize capital allocation ac
 Two Applications
 *****************
 
-Essentially, every hedge fund solves two problems as part of the investment process: i) finding many tradable market inefficiencies or trading ideas/strategies and ii) optimizing capital allocation to found inefficiencies. Solving intelligence for investment management requires having good working solutions to both problems.
+Essentially, every hedge fund solves two problems as part of the investment process: i) how to find multiple tradable market inefficiencies or trading ideas/strategies and ii) how to optimize capital allocation to found inefficiencies. Solving intelligence for investment management requires having good working solutions to both problems.
 
-Every trading strategy can be regarded as a synthetic asset that can be bought (by following strategy decisions) and sold (by betting against strategy decisions). Finding market inefficiencies is therefore equivalent to engineering blue-chip assets, and allocating capital to found inefficiencies is equivalent to investing in engineered assets.
+Every trading strategy can be regarded as a synthetic asset that can be bought (by following strategy decisions) and sold (by betting against strategy decisions). Finding market inefficiencies is therefore equivalent to engineering blue-chip assets, and allocating capital to found inefficiencies is equivalent to investing in engineered assets (actively or passively).
 
-Devise monetizes our ability to engineer blue-chip assets, and the AI-powered hedge fund monetizes our ability to generate an active-premium by investing in our engineered blue-chip assets. Crucially, the former doesn't present an opportunity cost for the latter.
+Devise monetizes our ability to engineer blue-chip assets, while the AI-powered hedge fund monetizes our ability to generate an active-premium over passive strategies on our engineered blue-chip assets. Crucially, the former doesn't present an opportunity cost for the latter as the number of access to Devise is capped, thereby avoiding found inefficiencies becoming priced-in.
 
