@@ -53,9 +53,7 @@ The auction algorithm is automatically run every time a bid is either submitted,
 
 Priority
 ========
-Seats are (implicitly) attributed with a price and time priority. The time used is the time the bid was last modified.
-
-All seats requested by a bidder are always attributed before considering lower bids. This is to enforce meritocracy; clients who bid higher, and therefore we should think can get more out of the Devise alternative exchange, should be able to make Devise alternative exchange seats as scarce as they want.
+Once the auction price has been set, seats are attributed with a price and time priority. Clients who bid higher, and therefore we should think can get more out of the Devise alternative exchange, always get their seats first, and are able to make Devise seats as scarce as they want. Seats are attributed to clients with the same bid on a first come first serve basis; the time used is the time the bid was last modified.
 
 
 Dissecting an Auction
