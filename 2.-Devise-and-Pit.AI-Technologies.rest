@@ -42,5 +42,5 @@ Essentially, every hedge fund solves two problems as part of the investment proc
 
 Every trading strategy can be regarded as a synthetic asset that can be bought (by following strategy decisions) and sold (by betting against strategy decisions). Finding market inefficiencies is therefore equivalent to engineering blue-chip assets, and allocating capital to found inefficiencies is equivalent to investing in engineered assets (actively or passively).
 
-Devise monetizes our AI's ability to engineer blue-chip assets, while the AI-powered hedge fund monetizes our AI's ability to generate an active-premium over passive strategies on our engineered blue-chip assets. Crucially, the former doesn't present an opportunity cost for the latter as the number of access to Devise is capped, thereby avoiding found inefficiencies becoming priced-in.
+Devise monetizes our AI's ability to engineer blue-chip assets, while the AI-powered hedge fund monetizes our AI's ability to generate an active-premium over passive strategies on our engineered blue-chip assets. Crucially, the former doesn't present an opportunity cost for the latter as the number of access to Devise is capped so as to prevent found inefficiencies from becoming priced-in.
 
