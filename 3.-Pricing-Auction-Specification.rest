@@ -1,6 +1,6 @@
-#############
-Auction Rules
-#############
+#####################
+Pricing Auction Rules
+#####################
 
 .. contents:: Table of Contents
 
