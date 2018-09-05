@@ -33,10 +33,14 @@ The AI Fund Manager
 
 The goal of the AI fund manager is to dynamically optimize capital allocation across strategies found by our AI traders.
 
+
 *****************
 Two Applications
 *****************
 
-We have a working solution for each of the three problems! 
+Essentially, every hedge fund solves two problems as part of the investment process: i) finding many tradable market inefficiencies or trading ideas/strategies and ii) optimizing capital allocation to found inefficiencies. Solving intelligence for investment management requires having good working solutions to both problems.
 
-All leptons on the devise blockchain are mined using the features coming out of the eyes of our AI, and leptons mined by Pit.AI Technologies come from the brain of our AI.
+Every trading strategy can be regarded as a synthetic asset that can be bought (by following strategy decisions) and sold (by betting against strategy decisions). Finding market inefficiencies is therefore equivalent to engineering blue-chip assets, and allocating capital to found inefficiencies is equivalent to investing in engineered assets.
+
+Devise monetizes our ability to engineer blue-chip assets, and the AI-powered hedge fund monetizes our ability to generate an active-premium by investing in our engineered blue-chip assets. Crucially, the former doesn't present an opportunity cost for the latter.
+
