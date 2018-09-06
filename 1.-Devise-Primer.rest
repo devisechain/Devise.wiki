@@ -65,7 +65,9 @@ Here is an extract from the update made by a lepton on 20180803:
 |  20180803  |   CME_W    |  0.004431  |
 +------------+------------+------------+
 
-Each weight can be used as a (relative) predictive score for the return between the settlement price on the day following the weights update, and the settlement price two days after the weights update. A large (and positive) weight predict that the corresponding asset will appreciated, while small (and negative) weights predict that the corresponding asset will depreciated.
+Each weight can be used as a (relative) predictive score for the return between the settlement price on the day following the weights update, and the settlement price two days after the weights update. A large (and positive) weight predict that the corresponding asset will appreciate, while small (and negative) weights predict that the corresponding asset will depreciate. 
+
+Each lepton can, therefore, be used as a set of 26 predictive signals; a form of alternative data. Crucially, because a requirement for a lepton to be added to the Devise exchange is that it sufficiently diversifies existing leptons, as alternative data sources, leptons (are engineered to) complement each other. Every new lepton added to Devise is not just a new alternative dataset that has a high predictive value in absolute terms, it also provably complements all alternative datasets already on the exchange.
 
 
 
@@ -73,17 +75,17 @@ Guaranteed & Auditable Scarcity
 -------------------------------
 The incentives of alternative data vendors and their clients often conflict. Vendors aim to sell their data to as many investment managers as possible to maximize revenue. However, as an alternative dataset becomes popular, it gets 'priced-in', and its intrinsic value to each investment manager using it declines. For that reason, investment managers typically seek exclusivity deals, thereby placing a cap on vendors revenue. The Devise platform aligns our incentive to yours.
 
-Access to the Devise alternative exchange is capped to 100 seats at any point in time, so as to preserve the intrinsic utility of the blockchain to you. In case you seek a higher level of exclusivity, you can bid for as many seats as you want, up to the maximum of 100.
+Access to the Devise alternative exchange is capped to 100 seats at any point in time, so as to preserve the intrinsic utility of the exchange to you. In case you seek a higher level of exclusivity, you can bid for as many seats as you want, up to the maximum of 100.
 
-Seats are reallocated on a monthly basis following an auction during which the rent per seat for the following month is determined. The auction rules aim at finding the fair value of the Devise platform. As a result, the cap on the number of seats does not limit our bottom line; our bottom line is directly tied to the usefulness of leptons on the Devise blockchain.
+Seats are reallocated on a monthly basis following an auction during which the rent per seat for the following month is determined. The auction algorithm aims at finding the fair value of the Devise platform. As a result, the cap on the number of seats does not limit our bottom line; our bottom line is directly tied to the usefulness of leptons on the Devise blockchain.
 
-We believe that the more useful Devise leptons are, the more you will be willing to pay for a seat, and the more money Pit.AI Technologies will make, despite the capped number of seats.
+We believe that the more value hedge funds can generate out of the Devise alternative exchange, the more they will be willing to pay for a seat, and the more money Pit.AI Technologies makes, despite the capped number of seats.
 
 Our rental contract is an Ethereum smart contract. The list of all public keys authorized to access the Devise platform, along with the total number of seats occupied, and associated bids, are forever publicly accessible as immutable data on the Ethereum blockchain, for free.
 
 Hence, the Ethereum blockchain effectively serves as a decentralized audit system, which you can use to verify our auction pricing and seat allocation mechanisms, including checking that the cap on the number of seats allocated is enforced.
 
-We provide you utility functions to audit all our smart contracts in Python. You can also do this by querying our deployed contract directly from any node of the Ethereum network, for instance, Etherscan_.
+We provide utility functions to audit all our smart contracts in Python. You can also do this by querying our deployed contract directly from any node of the Ethereum network, for instance, Etherscan_.
 
 
 Anonymous Access To Avoid Information Leakage
