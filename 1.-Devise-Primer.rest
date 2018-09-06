@@ -161,7 +161,7 @@ The monthly fee per seat varies depending on the number of assets listed on the 
 
 There is a fixed baseline fee per seat and per unit of incremental diversification. Clients request access to Devise by submitting a bid at a certain limit price for the fee per seat and per unit of incremental diversification, and for a certain number of seats. To be valid, a bid needs to be at least as high as the baseline fee, and the bidder should have a high enough balance in his/her account to honor the bid. Investment managers only need a seat to access Devise, but they can further restrict the scarcity of access to Devise by requesting many seats, up to the maximum of 100.
 
-An indicative monthly fee per seat and per unit of incremental diversification for the following term is automatically calculated by the rental smart contract every time a bid is submitted, updated or canceled. Indicative fee and seat allocation are frozen on the first day of the term, seats are attributed and successful renters are charged accordingly.
+An indicative monthly fee per seat and per unit of incremental diversification for the following term is automatically calculated by the rental smart contract every time a bid is submitted, updated or canceled, by running an auction algorithm aiming at finding the fair value of the Devise alternative exchange under the capacity constraint. Indicative fee and seat allocation are frozen on the first day of the term, seats are attributed and successful renters are charged accordingly.
 
 
 
