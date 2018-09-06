@@ -10,7 +10,7 @@ The Devise Python package requires Python 3.5 or above and depends on cryptograp
 Windows
 =======
 
-On Windows machines, you can install `python 3 <https://www.python.org/downloads/windows/>`_, and then install devise from PyPi in a command line terminal (preferably in a `virtual environment <https://docs.python.org/3/library/venv.html>`_):
+On Windows machines, you can install `Python 3 <https://www.python.org/downloads/windows/>`_, and then install :code:`devise` from PyPi in a command line terminal (preferably in a `virtual environment <https://docs.python.org/3/library/venv.html>`_):
 
 .. code-block:: text
 
