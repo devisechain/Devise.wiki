@@ -32,7 +32,7 @@ Leptons As Engineered Blue-Chip Assets
 --------------------------------------
 Companies don't IPO so that investment managers can make money, and blue-chip stocks IPO very infrequently. Leptons IPO on (are added to) the Devise alternative exchange if and only if they can provably make it easier for investment managers to generate alpha.
 
-Specifically, for a lepton to make it to the Devise exchange, it needs to satisfy the four criteria of usefulness discussed in our `yellow paper`_. Namely, the new lepton needs to:
+Specifically, for a lepton to make it to the Devise exchange, it needs to satisfy the four criteria of usefulness discussed in our `Yellow Paper`_. Namely, the new lepton needs to:
 
 
 + Have high incremental diversification value, both relative to the existing blockchain and to all U.S. futures.
@@ -334,7 +334,7 @@ Rents are always proportional to the total incremental usefulness, defined as th
     # Retrieve the total incremental usefulness of the blockchain.
     total_usefulness = devise_client.total_incremental_usefulness
 
-We use as incremental usefulness the incremental diversification, as defined in the `yellow paper`_.
+We use as incremental usefulness the incremental diversification, as defined in the `Yellow Paper`_.
 
 Bids are considered limit prices per unit of total incremental usefulness and per seat. That is, all successful bidders will pay the same rent per seat, which could be lower than implied by submitted bids, but can never be higher than implied by any successful bid.
 
@@ -402,12 +402,12 @@ Every lepton is a trading strategy trading up to 60+ U.S. futures. A trading str
 
 A lepton is added to the current Devise blockchain if and only if its out-of-sample returns time series is found to sufficiently add to the *usefulness* of the reference pool of assets consisting of all leptons currently on the Devise platform, and a universe of U.S. futures accounting for 90% of U.S. trading volume. In other words, for a new lepton to be added to the Devise platform,  it needs to add value to both the ticker symbols segmentation of financial markets and all previously found leptons.
 
-Specifically, to be added to the blockchain, each new lepton should pass the four criteria of incremental usefulness relative to the reference pool above, as defined in our `yellow paper`_: sufficient incremental diversification, sufficient predictability, suitability for passive investment, and acceptable tail impact.
+Specifically, to be added to the blockchain, each new lepton should pass the four criteria of incremental usefulness relative to the reference pool above, as defined in our `Yellow Paper`_: sufficient incremental diversification, sufficient predictability, suitability for passive investment, and acceptable tail impact.
 
 
 Predictability
 ~~~~~~~~~~~~~~
-First, we test whether the candidate lepton has sufficiently predictable returns out-of-sample, as per Section 4 of our `yellow paper`_.
+First, we test whether the candidate lepton has sufficiently predictable returns out-of-sample, as per Section 4 of our `Yellow Paper`_.
 
 Simply put, the candidate lepton is rejected for not being sufficiently predictable when, with p-value 5%, we can reject the null hypothesis H0 that its measure of auto-predictability is as high as those of exchange-traded assets.
 
@@ -419,27 +419,27 @@ We deem a lepton sufficiently predictable when its measure of auto-predictabilit
 
 Diversification
 ~~~~~~~~~~~~~~~
-Second, we ensure that the candidate lepton sufficiently diversifies the reference pool out-of-sample, as per Section 3 of our `yellow paper`_.
+Second, we ensure that the candidate lepton sufficiently diversifies the reference pool out-of-sample, as per Section 3 of our `Yellow Paper`_.
 
 Each company in the S&P 100 is a landmark in the American stock market. Simply put, we want every lepton added to the Devise platform to be as unique as a young American company making it to the S&P 100.
 
 More precisely, to be added to the blockchain, we require of the candidate lepton that it diversifies the reference pool by more than a company in the S&P 100 diversifies the rest of the S&P 100 on average.
 
-We compute incremental diversification using the order-q variant of the `yellow paper`_, with :code:`q=10`, and the maximum-entropy estimation method.
+We compute incremental diversification using the order-q variant of the `Yellow Paper`_, with :code:`q=10`, and the maximum-entropy estimation method.
 
 
 
 Suitability for Passive Investment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Third, the candidate lepton needs to be suitable for passive investment, as described in Section 6 of our `yellow paper`_.
+Third, the candidate lepton needs to be suitable for passive investment, as described in Section 6 of our `Yellow Paper`_.
 
-We use as the benchmark for assets known to be suitable for passive investment constituents of the S&P 100, and we use 5% as the p-value for the statistical test of suitability for passive investment proposed in our `yellow paper`_.
+We use as the benchmark for assets known to be suitable for passive investment constituents of the S&P 100, and we use 5% as the p-value for the statistical test of suitability for passive investment proposed in our `Yellow Paper`_.
 
 
 
 Tail Impact
 ~~~~~~~~~~~
-Finally, to be added to the Devise platform, a candidate lepton needs to have a non-negative impact on the tails of the reference pool out-of-sample, as defined in Section 5 of our `yellow paper`_.
+Finally, to be added to the Devise platform, a candidate lepton needs to have a non-negative impact on the tails of the reference pool out-of-sample, as defined in Section 5 of our `Yellow Paper`_.
 
 In other words, a newly added lepton should not make the tails of the Devise platform any heavier.
 
@@ -473,18 +473,18 @@ Clients choosing to buy or sell some or all leptons on the Devise platform do so
 
 Devise Leptons Are Provided As-Is
 ---------------------------------
-By buying Devise tokens or requesting access to the Devise platform, clients acknowledge that they have read our `yellow paper`_, and agree with the approach we propose therein for quantifying the usefulness of a tradeable representation of financial markets.
+By buying Devise tokens or requesting access to the Devise platform, clients acknowledge that they have read our `Yellow Paper`_, and agree with the approach we propose therein for quantifying the usefulness of a tradeable representation of financial markets.
 
 Clients also agree that payments in Devise tokens to access the Devise blockchain are not refundable and are for:
 
-+ Compensating miners for research and compute power spent towards increasing the usefulness of the representations of financial markets provided by the Devise blockchain, as described in our `yellow paper`_.
++ Compensating miners for research and compute power spent towards increasing the usefulness of the representations of financial markets provided by the Devise blockchain, as described in our `Yellow Paper`_.
 
 + Compensating Pit.AI Technologies for the infrastructure and processes powering the Devise blockchain.
 
 
 The Devise Token Is A Utility Token
 -----------------------------------
-The primary purpose of the Devise token is to provide an incentive mechanism to support the engineering of representations of financial markets that are more useful than ticker symbols, in the sense of our `yellow paper`_.
+The primary purpose of the Devise token is to provide an incentive mechanism to support the engineering of representations of financial markets that are more useful than ticker symbols, in the sense of our `Yellow Paper`_.
 
 The monthly auction ensures that the rent per seat to access the Devise platform, and consequently the demand for Devise tokens, accurately and dynamically reflects the usefulness of the blockchain to investment managers.
 
@@ -501,7 +501,7 @@ Although we cannot prevent it, we strongly discourage trading Devise tokens spec
 Find Out More
 =============
 
-To learn more about our information-theoretic approach to quantifying the incremental usefulness of leptons, please read our `yellow paper`_.
+To learn more about our information-theoretic approach to quantifying the incremental usefulness of leptons, please read our `Yellow Paper`_.
 
 If you have any questions on the nature and/or structure of historical data and ongoing data updates, or any trading questions, we invite you to read our `trading specification`_.
 
@@ -534,7 +534,7 @@ Mining Devise leptons is currently restricted to Pit.AI Technologies, and will b
 
 .. [#] These compressed representations are the result of ongoing ML research at Pit.AI Technologies to empower our AI to have access to as much price-sensitive information as human quants, without overwhelming our AI computationally. These are not alpha signals, but rather compressed versions of data that can be used to build alpha signals, where the compression preserves the extent to which alpha signals can be built and their quality. For more information, checkout `how Devise relates to our mission`_.
 
-.. _`yellow paper`: https://github.com/devisechain/Devise/blob/master/yellow_paper.pdf
+.. _`Yellow Paper`: https://github.com/devisechain/Devise/blob/master/yellow_paper.pdf
 
 .. _`API specification`: https://github.com/devisechain/Devise/wiki/5.-API-Specification
 
