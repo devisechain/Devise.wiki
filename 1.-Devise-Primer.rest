@@ -30,29 +30,26 @@ Why Should You Care?
 
 Leptons As Synthetic Assets
 ---------------------------
+Companies don't IPO so that investment managers can make money, and blue-chip stocks IPO very infrequently. Leptons IPO on (are added to) the Devise alternative exchange if and only if they can provably make it easier for investment managers to generate alpha.
+
+Specifically, for a lepton to make it to the Devise exchange, it needs to satisfy the four criteria of usefulness discussed in our `yellow paper`_. Namely, the new lepton needs to:
+
+
++ Have high incremental diversification value, both relative to the existing blockchain and to all U.S. futures.
+
++ Be at least as predictable as exchange-traded assets.
+
++ Be at least as suitable for passive investment as U.S. blue-chip stocks.
+
++ Not make tails of the set of leptons already on Devise heavier.
+
+
+
 
 
 Leptons As Alternative Data
 ---------------------------
 
-
-
-Tradeable Representations Engineered to Ease Alpha Hunt
--------------------------------------------------------
-Companies don't IPO so that their shares have predictable returns, or may diversify stock markets. Futures are not created to have predictable returns, or diversify markets. Governments/municipalities don't issue bonds to help investment managers generate alpha.
-
-The Devise platform gives you access to a segmentation of financial markets into tradeable representations that are engineered to make it easier for investment managers to search for alpha.
-
-Specifically, for a tradeable representation/lepton to make it to the Devise platform, it needs to satisfy the four criteria of usefulness discussed in our `yellow paper`_. Namely, the new lepton needs to:
-
-
-+ Have high incremental diversification value, both relative to the existing blockchain and to all U.S. futures.
-
-+ Be at least as predictable as exchange traded assets.
-
-+ Be at least as suitable for passive investment as U.S. blue chips.
-
-+ Not make tails of the existing blockchain heavier.
 
 
 
