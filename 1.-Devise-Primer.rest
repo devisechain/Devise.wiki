@@ -90,12 +90,6 @@ A lepton is added to the current Devise blockchain if and only if its out-of-sam
 
 Specifically, to be added to the blockchain, each new lepton should pass the four criteria of incremental usefulness relative to the reference pool above, as defined in our `Yellow Paper`_: sufficient incremental diversification, sufficient predictability, suitability for passive investment, and acceptable tail impact.
 
-
-Pricing
--------
-
-
-
 Predictability
 ~~~~~~~~~~~~~~
 First, we test whether the candidate lepton has sufficiently predictable returns out-of-sample, as per Section 4 of our `Yellow Paper`_.
@@ -135,8 +129,12 @@ Finally, to be added to the Devise platform, a candidate lepton needs to have a 
 In other words, a newly added lepton should not make the tails of the Devise platform any heavier.
 
 
-Code Primer
-===========
+Pricing
+-------
+
+
+Python Code Primer
+==================
 We have built the :code:`devise` Python package so that you may perform any Devise-related tasks in a few lines of Python code. From buying DVZ tokens with ETH in our initial token sale, to interacting with our deployed Ethereum rental smart contract (on-chain or off-chain), to interacting with our cryptographic API.
 
 All we ask of you is that you use Python 3. If you don't want to switch to Python 3, you might find Pyenv_ useful.
