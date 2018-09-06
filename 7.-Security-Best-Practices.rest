@@ -3,7 +3,7 @@ Security Recommendations
 ########################
 
 
-In this document, we describe best practices for interacting with Devise smart contracts and accessing the Devise blockchain data from a security perspective.
+In this document, we describe best practices for interacting with Devise smart contracts and accessing the Devise alternative exchange from a security perspective.
 
 .. contents:: Table of Contents
 
@@ -34,7 +34,7 @@ A money account has an ether (and potentially a Devise token) balance on it. It 
 
 API Account
 ===========
-An API account on the other hand should only be used to authenticate API requests, and does not need to hold any token, ether or Devise. Any Ethereum address can be designated as your beneficiary by calling :code:`DeviseClient.designate_beneficiary`.
+An API account, on the other hand, should only be used to authenticate API requests and does not need to hold any token, ether or Devise. Any Ethereum address can be designated as your beneficiary by calling :code:`DeviseClient.designate_beneficiary`.
 
 Since an API account does not need to keep an ether balance, it can be used in a systematic trading setting, for example, in a server process to automatically download latest weights everyday.
 
@@ -73,7 +73,7 @@ The best practices for using hardware wallets are as follows:
 
 When using a hardware wallet, it is very important to follow the security best practices of the manufacturer [#]_, especially guidelines around backing-up your mnemonic/passphrase. Failing to do so, could result in your tokens being stolen, which would be irreversible.
 
-Your hardware wallet does not need to be plugged-in at all times. It should only be connected to a USB port on your computer in order to either create a :code:`DeviseClient` object using a hardware wallet as :code:`auth_type`
+Your hardware wallet does not need to be plugged in at all times. It should only be connected to a USB port on your computer in order to either create a :code:`DeviseClient` object using a hardware wallet as :code:`auth_type`
 
 .. code-block:: python
 
@@ -109,7 +109,7 @@ While the :code:`devise` Python package supports plaintext private keys, we **st
 
 API Calls To Retrieve Data
 ==========================
-To interact with our API, for instance to retrieve latest portfolio weights updates so as to buy/sell leptons, or to request historical data, your requests need to be authenticated. This authentication uses `secp256k1 ECDSA (Elliptic-Curve Digital Signature Algorithm) <http://www.secg.org/sec2-v2.pdf>`_ to verify that the issuer of the request is a legitimate beneficiary of requested data. To authenticate API calls, we support all methods previously discussed, except for hardware wallets, so as to impose a clear distinction between API accounts and money accounts.
+To interact with our API, for instance, to retrieve latest portfolio weights updates so as to buy/sell leptons, or to request historical data, your requests need to be authenticated. This authentication uses `secp256k1 ECDSA (Elliptic-Curve Digital Signature Algorithm) <http://www.secg.org/sec2-v2.pdf>`_ to verify that the issuer of the request is a legitimate beneficiary of requested data. To authenticate API calls, we support all methods previously discussed, except for hardware wallets, so as to impose a clear distinction between API accounts and money accounts.
 
 The :code:`devise` Python package provides convenient utility functions (e.g. :code:`DeviseClient.download_latest_weights`, :code:`DeviseClient.download_historical_weights`, :code:`DeviseClient.download_historical_returns`) to download data from our API without worrying about signing requests. As long as a hardware wallet is not used as :code:`auth_type` parameter when creating the :code:`DeviseClient` instance corresponding to the API account, everything should just work.
 
@@ -121,10 +121,10 @@ Calls That Are Free
 Using the :code:`devise` Python package to inspect the states of smart contracts, for example to retrieve your Devise token balance, does not require any signing medium.
 
 
-**********************************
-Keeping The Devise Blockchain Safe
-**********************************
-We separated the money account role from the API account role so that your digital assets would be safe, as you don't have to use your money account as often. The Devise blockchain is the Devise community's asset, and we kindly ask that you keep it safe by protecting the credentials of your API account.
+********************************************
+Keeping The Devise Alternative Exchange Safe
+********************************************
+We separated the money account role from the API account role so that your digital assets would be safe, as you don't have to use your money account as often. The Devise alternative exchange is the Devise community's asset, and we kindly ask that you keep it safe by protecting the credentials of your API account.
 
 Devise data and/or account credentials should not be shared or sold. 
 
