@@ -452,9 +452,9 @@ To download latest weights, run
 For more details on the structure of downloaded data, please consult our `trading specification`_.
 
 
-******
-Miners
-******
+****************************
+Machine Learning Researchers
+****************************
 
 Mining Devise leptons is currently restricted to Pit.AI Technologies, and will be open to the public shortly. Stay tuned.
 
