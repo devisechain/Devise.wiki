@@ -293,12 +293,13 @@ Backtest Assumptions
 ====================
 Returns associated to a certain date correspond to portfolio weights with the same date. They represent the marked-to-market returns of the portfolios defined by associated portfolio weights between two consecutive entry points. They are also the marked-to-market returns you would get between two consecutive entry points/rebalancing, if you were to buy the corresponding leptons.
 
-Entry points represent the times by which clients are expected to act on portfolio updates. We provide returns for two entry points: the next exchange open (o1), and the next exchange close (c1).
+Entry points represent the prices at which clients are expected to act on portfolio updates. We provide returns for two entry points: the next exchange open (o1), and the next exchange close (c1).
 
 o1 returns assume that clients will act on each portfolio weights update at or around the exchange open following the publication of the portfolio weights update on the API. Returns correspond to the evolution of the associated set of portfolio weights, marked-to-market between the next exchange open and the exchange open after next.
 
 
 c1 returns assume that clients will act on each portfolio update at or around the exchange close following the publication of the portfolio weights update on the API. Returns correspond to the evolution of the associated sets of portfolio weights, marked-to-market between the next exchange close and the exchange close after next.
+
 
 .. [#] That is, the sum of the absolute values of all weights in an update.
 .. [#] That is, the sum of all weights in an update.
