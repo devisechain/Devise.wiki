@@ -30,12 +30,12 @@ Why Should You Care?
 
 Leptons As Engineered Blue-Chip Assets
 --------------------------------------
-Companies don't IPO so that investment managers can make money, and blue-chip stocks IPO very infrequently. Leptons IPO on (are added to) the Devise alternative exchange if and only if they can provably make it easier for investment managers to generate alpha.
+Companies don't IPO so that investment managers can make money, and blue-chip stocks IPO very infrequently. Leptons IPO on (or are added to) the Devise alternative exchange if and only if they can provably make it easier for investment managers to generate alpha.
 
 Specifically, for a lepton to make it to the Devise exchange, it needs to satisfy the four criteria of usefulness discussed in our `Yellow Paper`_. Namely, the new lepton needs to:
 
 
-+ Have high incremental diversification value, both relative to the existing blockchain and to all U.S. futures.
++ Have high incremental diversification value, both relative to the existing blockchain and to U.S. futures.
 
 + Be at least as predictable as exchange-traded assets.
 
@@ -47,7 +47,25 @@ Specifically, for a lepton to make it to the Devise exchange, it needs to satisf
 
 Leptons As Unique Alternative Data
 ----------------------------------
+Every day shortly after market close, each lepton produces new long/short dollar-balance portfolio weights for the same basket of 26 liquid U.S. futures. 
 
+Here is an extract from the update made by a lepton on 20180803:
+
++------------+------------+------------+
+|    Date    |   Asset    |   Weight   |
++============+============+============+
+|  20180803  |   CME_BO   |  -0.028330 |
++------------+------------+------------+
+|  20180803  |   CME_BP   |  0.010222  |
++------------+------------+------------+
+|  20180803  |     ...    |     ...    |
++------------+------------+------------+
+|  20180803  |   CME_US   |  0.012396  |
++------------+------------+------------+
+|  20180803  |   CME_W    |  0.004431  |
++------------+------------+------------+
+
+Each weight can be used as a (relative) predictive score for the return between the settlement price on the day following the weights update, and the settlement price two days after the weights update. A large (and positive) weight predict that the corresponding asset will appreciated, while small (and negative) weights predict that the corresponding asset will depreciated.
 
 
 
