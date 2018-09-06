@@ -107,7 +107,7 @@ Diversification
 ~~~~~~~~~~~~~~~
 Second, we ensure that the candidate lepton sufficiently diversifies the reference pool out-of-sample, as per Section 3 of our `Yellow Paper`_.
 
-Each company in the S&P 100 is a landmark in the American stock market. Simply put, we want every lepton added to the Devise platform to be as unique as a young American company making it to the S&P 100.
+Each company in the S&P 100 is a landmark in the American stock market. Simply put, we want every lepton IPOed on the Devise alternative exchange to be as unique as a young American company IPOing and making it to the S&P 100.
 
 More precisely, to be added to the blockchain, we require of the candidate lepton that it diversifies the reference pool by more than a company in the S&P 100 diversifies the rest of the S&P 100 on average.
 
