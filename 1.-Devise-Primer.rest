@@ -448,8 +448,16 @@ To download latest weights, run
 For more details on the structure of downloaded data, please consult our `trading specification`_.
 
 
+******
+Miners
+******
+
+Mining Devise leptons is currently restricted to Pit.AI Technologies, and will be open to the public shortly. Stay tuned.
+
+
+**************
 Important Read
-==============
+**************
 Please read this section carefully before buying Devise tokens and leasing the Devise exchange.
 
 
@@ -458,8 +466,6 @@ Devise Leptons Are Not Securities
 Devise leptons cannot be owned or exchanged. A Devise lepton is a representation of financial markets, which clients rent access to, and to whom there can only be a limited number of access at any point in time. Buying or selling Devise leptons entails following or betting against the investment decisions made by the corresponding leptons. Devise leptons are not securities.
 
 Securities exchanged as part of buying or selling leptons are liquid exchanged-traded assets, specifically futures contracts trading on U.S. exchanges. These exchanges neither take place on nor are facilitated by the Devise platform. 
-
-
 
 
 Devise Leptons Are Not Investment Advice
@@ -485,9 +491,9 @@ Clients also agree that payments in Devise tokens to access the Devise exchange 
 + Compensations for the infrastructure and processes powering the Devise exchange.
 
 
-
+*************
 Find Out More
-=============
+*************
 
 To learn more about our information-theoretic approach to quantifying the incremental usefulness of leptons, please read our `Yellow Paper`_.
 
@@ -503,14 +509,6 @@ For details on how to use our cryptographic API directly, we refer you to our `A
 
 You can also find out `how Devise relates to Pit.AI Technologies' mission`_.
 
-
-
-
-******
-Miners
-******
-
-Mining Devise leptons is currently restricted to Pit.AI Technologies, and will be open to the public shortly. Stay tuned.
 
 
 
