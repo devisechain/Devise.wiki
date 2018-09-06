@@ -51,8 +51,8 @@ Leptons As Unique Alternative Data
 
 
 
-Guaranteed Scarcity
--------------------
+Guaranteed & Auditable Scarcity
+-------------------------------
 The incentives of alternative data vendors and their clients often conflict. Vendors aim to sell their data to as many investment managers as possible to maximize revenue. However, as an alternative dataset becomes popular, it gets 'priced-in', and its intrinsic value to each investment manager using it declines. For that reason, investment managers typically seek exclusivity deals, thereby placing a cap on vendors revenue. The Devise platform aligns our incentive to yours.
 
 Access to the Devise alternative exchange is capped to 100 seats at any point in time, so as to preserve the intrinsic utility of the blockchain to you. In case you seek a higher level of exclusivity, you can bid for as many seats as you want, up to the maximum of 100.
@@ -61,14 +61,12 @@ Seats are reallocated on a monthly basis following an auction during which the r
 
 We believe that the more useful Devise leptons are, the more you will be willing to pay for a seat, and the more money Pit.AI Technologies will make, despite the capped number of seats.
 
-
-Decentralized Audit of Scarcity on Ethereum
--------------------------------------------
 Our rental contract is an Ethereum smart contract. The list of all public keys authorized to access the Devise platform, along with the total number of seats occupied, and associated bids, are forever publicly accessible as immutable data on the Ethereum blockchain, for free.
 
 Hence, the Ethereum blockchain effectively serves as a decentralized audit system, which you can use to verify our auction pricing and seat allocation mechanisms, including checking that the cap on the number of seats allocated is enforced.
 
 We provide you utility functions to audit all our smart contracts in Python. You can also do this by querying our deployed contract directly from any node of the Ethereum network, for instance, Etherscan_.
+
 
 Anonymous Access
 ----------------
