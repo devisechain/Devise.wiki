@@ -82,6 +82,61 @@ You have full control over which public key(s) you use to interact with the Devi
 How Does It Work?
 =================
 
+Assets Listing: Proof-Of-Usefulness (POU)
+-----------------------------------------
+Every lepton is a trading strategy trading up to 60+ U.S. futures. A trading strategy defines a mapping between a compressed representation of the state of financial markets [#]_ and a target set of portfolio weights. Leptons that are promising in-sample are considered to be added to the blockchain, based on out-of-sample data.
+
+A lepton is added to the current Devise blockchain if and only if its out-of-sample returns time series is found to sufficiently add to the *usefulness* of the reference pool of assets consisting of all leptons currently on the Devise platform, and a universe of U.S. futures accounting for 90% of U.S. trading volume. In other words, for a new lepton to be added to the Devise platform,  it needs to add value to both the ticker symbols segmentation of financial markets and all previously found leptons.
+
+Specifically, to be added to the blockchain, each new lepton should pass the four criteria of incremental usefulness relative to the reference pool above, as defined in our `Yellow Paper`_: sufficient incremental diversification, sufficient predictability, suitability for passive investment, and acceptable tail impact.
+
+
+Pricing
+-------
+
+
+
+Predictability
+~~~~~~~~~~~~~~
+First, we test whether the candidate lepton has sufficiently predictable returns out-of-sample, as per Section 4 of our `Yellow Paper`_.
+
+Simply put, the candidate lepton is rejected for not being sufficiently predictable when, with p-value 5%, we can reject the null hypothesis H0 that its measure of auto-predictability is as high as those of exchange-traded assets.
+
+Exchange traded assets considered are a set of U.S. futures accounting for 90% of trading volume, and constituents of the S&P 100. Using out-of-sample data, we compute the measure of auto-predictability of each of the exchange-traded assets considered, and we learn a canonical distribution of measures of auto-predictability of exchange-traded assets by solving a Bayesian density estimation problem under a Normal-Inverse-Gamma prior.
+
+We deem a lepton sufficiently predictable when its measure of auto-predictability is higher than the 5% percentile of the posterior distribution of the measure of auto-predictability of exchange-traded assets.
+
+
+
+Diversification
+~~~~~~~~~~~~~~~
+Second, we ensure that the candidate lepton sufficiently diversifies the reference pool out-of-sample, as per Section 3 of our `Yellow Paper`_.
+
+Each company in the S&P 100 is a landmark in the American stock market. Simply put, we want every lepton added to the Devise platform to be as unique as a young American company making it to the S&P 100.
+
+More precisely, to be added to the blockchain, we require of the candidate lepton that it diversifies the reference pool by more than a company in the S&P 100 diversifies the rest of the S&P 100 on average.
+
+We compute incremental diversification using the order-q variant of the `Yellow Paper`_, with :code:`q=10`, and the maximum-entropy estimation method.
+
+
+
+Suitability for Passive Investment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Third, the candidate lepton needs to be suitable for passive investment, as described in Section 6 of our `Yellow Paper`_.
+
+We use as the benchmark for assets known to be suitable for passive investment constituents of the S&P 100, and we use 5% as the p-value for the statistical test of suitability for passive investment proposed in our `Yellow Paper`_.
+
+
+
+Tail Impact
+~~~~~~~~~~~
+Finally, to be added to the Devise platform, a candidate lepton needs to have a non-negative impact on the tails of the reference pool out-of-sample, as defined in Section 5 of our `Yellow Paper`_.
+
+In other words, a newly added lepton should not make the tails of the Devise platform any heavier.
+
+
+Code Primer
+===========
 We have built the :code:`devise` Python package so that you may perform any Devise-related tasks in a few lines of Python code. From buying DVZ tokens with ETH in our initial token sale, to interacting with our deployed Ethereum rental smart contract (on-chain or off-chain), to interacting with our cryptographic API.
 
 All we ask of you is that you use Python 3. If you don't want to switch to Python 3, you might find Pyenv_ useful.
@@ -392,58 +447,6 @@ To download latest weights, run
     latest_weights = devise_client.download_latest_weights()
 
 For more details on the structure of downloaded data, please consult our `trading specification`_.
-
-
-
-
-Assets Listing: Proof-Of-Usefulness (POU)
------------------------------------------
-Every lepton is a trading strategy trading up to 60+ U.S. futures. A trading strategy defines a mapping between a compressed representation of the state of financial markets [#]_ and a target set of portfolio weights. Leptons that are promising in-sample are considered to be added to the blockchain, based on out-of-sample data.
-
-A lepton is added to the current Devise blockchain if and only if its out-of-sample returns time series is found to sufficiently add to the *usefulness* of the reference pool of assets consisting of all leptons currently on the Devise platform, and a universe of U.S. futures accounting for 90% of U.S. trading volume. In other words, for a new lepton to be added to the Devise platform,  it needs to add value to both the ticker symbols segmentation of financial markets and all previously found leptons.
-
-Specifically, to be added to the blockchain, each new lepton should pass the four criteria of incremental usefulness relative to the reference pool above, as defined in our `Yellow Paper`_: sufficient incremental diversification, sufficient predictability, suitability for passive investment, and acceptable tail impact.
-
-
-Predictability
-~~~~~~~~~~~~~~
-First, we test whether the candidate lepton has sufficiently predictable returns out-of-sample, as per Section 4 of our `Yellow Paper`_.
-
-Simply put, the candidate lepton is rejected for not being sufficiently predictable when, with p-value 5%, we can reject the null hypothesis H0 that its measure of auto-predictability is as high as those of exchange-traded assets.
-
-Exchange traded assets considered are a set of U.S. futures accounting for 90% of trading volume, and constituents of the S&P 100. Using out-of-sample data, we compute the measure of auto-predictability of each of the exchange-traded assets considered, and we learn a canonical distribution of measures of auto-predictability of exchange-traded assets by solving a Bayesian density estimation problem under a Normal-Inverse-Gamma prior.
-
-We deem a lepton sufficiently predictable when its measure of auto-predictability is higher than the 5% percentile of the posterior distribution of the measure of auto-predictability of exchange-traded assets.
-
-
-
-Diversification
-~~~~~~~~~~~~~~~
-Second, we ensure that the candidate lepton sufficiently diversifies the reference pool out-of-sample, as per Section 3 of our `Yellow Paper`_.
-
-Each company in the S&P 100 is a landmark in the American stock market. Simply put, we want every lepton added to the Devise platform to be as unique as a young American company making it to the S&P 100.
-
-More precisely, to be added to the blockchain, we require of the candidate lepton that it diversifies the reference pool by more than a company in the S&P 100 diversifies the rest of the S&P 100 on average.
-
-We compute incremental diversification using the order-q variant of the `Yellow Paper`_, with :code:`q=10`, and the maximum-entropy estimation method.
-
-
-
-Suitability for Passive Investment
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Third, the candidate lepton needs to be suitable for passive investment, as described in Section 6 of our `Yellow Paper`_.
-
-We use as the benchmark for assets known to be suitable for passive investment constituents of the S&P 100, and we use 5% as the p-value for the statistical test of suitability for passive investment proposed in our `Yellow Paper`_.
-
-
-
-Tail Impact
-~~~~~~~~~~~
-Finally, to be added to the Devise platform, a candidate lepton needs to have a non-negative impact on the tails of the reference pool out-of-sample, as defined in Section 5 of our `Yellow Paper`_.
-
-In other words, a newly added lepton should not make the tails of the Devise platform any heavier.
-
-
 
 
 Important Read
