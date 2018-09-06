@@ -62,16 +62,6 @@ Seats are reallocated on a monthly basis following an auction during which the r
 We believe that the more useful Devise leptons are, the more you will be willing to pay for a seat, and the more money Pit.AI Technologies will make, despite the capped number of seats.
 
 
-Anonymous Access
-----------------
-We know that information leakage erodes your alpha. Nobody needs to know what alternative data drive your investment process, not even your alternative data vendor.
-
-By using smart contracts instead of traditional paper agreements, a cryptocurrency instead of bank wires, and elliptic-curve cryptography to authenticate API requests, we never need to know who you are, neither does anyone else.
-
-You have full control over which public key(s) you use to interact with the Devise platform, and no one can tell which investment manager owns which public key(s).
-
-
-
 Decentralized Audit of Scarcity on Ethereum
 -------------------------------------------
 Our rental contract is an Ethereum smart contract. The list of all public keys authorized to access the Devise platform, along with the total number of seats occupied, and associated bids, are forever publicly accessible as immutable data on the Ethereum blockchain, for free.
@@ -79,6 +69,14 @@ Our rental contract is an Ethereum smart contract. The list of all public keys a
 Hence, the Ethereum blockchain effectively serves as a decentralized audit system, which you can use to verify our auction pricing and seat allocation mechanisms, including checking that the cap on the number of seats allocated is enforced.
 
 We provide you utility functions to audit all our smart contracts in Python. You can also do this by querying our deployed contract directly from any node of the Ethereum network, for instance, Etherscan_.
+
+Anonymous Access
+----------------
+We know that information leakage erodes your alpha. Nobody needs to know what alternative data drive your investment process, not even your alternative data vendor.
+
+By using smart contracts instead of traditional paper agreements, a cryptocurrency instead of bank wires, and elliptic-curve cryptography to authenticate API requests, we never need to know who you are, neither does anyone else.
+
+You have full control over which public key(s) you use to interact with the Devise platform, and no one can tell which investment manager owns which public key(s).
 
 
 
