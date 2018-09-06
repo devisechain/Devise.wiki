@@ -36,9 +36,6 @@ Leptons As Alternative Data
 ---------------------------
 
 
-Guaranteed And Auditable Scarcity
----------------------------------
-
 
 Tradeable Representations Engineered to Ease Alpha Hunt
 -------------------------------------------------------
@@ -63,7 +60,7 @@ Guaranteed Scarcity
 -------------------
 The incentives of alternative data vendors and their clients often conflict. Vendors aim to sell their data to as many investment managers as possible to maximize revenue. However, as an alternative dataset becomes popular, it gets 'priced-in', and its intrinsic value to each investment manager using it declines. For that reason, investment managers typically seek exclusivity deals, thereby placing a cap on vendors revenue. The Devise marketplace aligns our incentive to yours.
 
-Access to the Devise blockchain is capped to 100 seats at any point in time, so as to preserve the intrinsic utility of the blockchain to you. In case you seek a higher level of exclusivity, you can bid for as many seats as you want, up to the maximum of 100.
+Access to the Devise alternative exchange is capped to 100 seats at any point in time, so as to preserve the intrinsic utility of the blockchain to you. In case you seek a higher level of exclusivity, you can bid for as many seats as you want, up to the maximum of 100.
 
 Seats are reallocated on a monthly basis following an auction during which the rent per seat for the following month is determined. The auction rules aim at finding the fair value of the Devise blockchain. As a result, the cap on the number of seats does not limit our bottom line; our bottom line is directly tied to the usefulness of leptons on the Devise blockchain.
 
