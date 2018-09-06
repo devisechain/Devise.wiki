@@ -155,6 +155,23 @@ In other words, a newly added lepton should not make the tails of the Devise pla
 Pricing
 -------
 
+Access to the Devise alternative exchange is fully controlled by the rental smart contract. The fee model is a subscription model with monthly terms.
+
+The monthly fee per seat varies depending on the number of assets listed on the exchange on the first day of the term, and the total amount of incremental diversification they added to the exchange at the time of their IPOs.
+
+There is a fixed baseline fee per seat and per unit of incremental diversification. Clients request access to Devise by submitting a bid at a certain limit price for the fee per seat and per unit of incremental diversification, and for a certain number of seats. To be valid, a bid needs to be at least as high as the baseline fee, and the bidder should have a high enough balance in his/her account to honor the bid. Investment managers only need a seat to access Devise, but they can further restrict the scarcity of access to Devise by requesting many seats, up to the maximum of 100.
+
+An indicative monthly fee per seat and per unit of incremental diversification for the following term is automatically calculated by the rental smart contract every time a bid is submitted, updated or canceled. Indicative fee and seat allocation are frozen on the first day of the term and use to ch
+
+When the Devise exchange is full capacity (i.e. all 100 seats have been attributed) however, the fee per seat and per unit of usefulness is determined by an auction algorithm automatically run by the rental smart contract.
+
+
+
+
+
+
+
+
 **********
 Developers
 **********
