@@ -65,9 +65,11 @@ Here is an extract from the update made by a lepton on 20180803:
 |  20180803  |   CME_W    |  0.004431  |
 +------------+------------+------------+
 
-Each weight can be used as a (relative) predictive score for the return between the settlement price on the day following the weights update, and the settlement price two days after the weights update. A large (and positive) weight predict that the corresponding asset will appreciate, while small (and negative) weights predict that the corresponding asset will depreciate. 
+Each weight can be used as a (relative) predictive score for the return between the settlement price on the day following the weights update, and the settlement price two days after the weights update. A large (and positive) weight predict that the corresponding asset will appreciate, while small (and negative) weights predict that the corresponding asset will depreciate. Each lepton can, therefore, be used as a set of 26 predictive signals; a form of alternative data. 
 
-Each lepton can, therefore, be used as a set of 26 predictive signals; a form of alternative data. Crucially, because a requirement for a lepton to be added to the Devise exchange is that it sufficiently diversifies existing leptons, as alternative data sources, leptons (are engineered to) complement each other. Every new lepton added to Devise is not just a new alternative dataset that has a high predictive value in absolute terms, it also provably complements all alternative datasets already on the exchange.
+Crucially, because a requirement for a lepton to be added to the Devise exchange is that it sufficiently diversifies existing leptons, as alternative data sources, leptons (are engineered to) complement each other. 
+
+Every new lepton added to Devise is not just a new alternative dataset that has a high predictive value in absolute terms, it also provably complements all alternative datasets already on the exchange.
 
 
 
