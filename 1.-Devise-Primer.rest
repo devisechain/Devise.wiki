@@ -41,9 +41,9 @@ Tradeable Representations Engineered to Ease Alpha Hunt
 -------------------------------------------------------
 Companies don't IPO so that their shares have predictable returns, or may diversify stock markets. Futures are not created to have predictable returns, or diversify markets. Governments/municipalities don't issue bonds to help investment managers generate alpha.
 
-The Devise marketplace gives you access to a segmentation of financial markets into tradeable representations that are engineered to make it easier for investment managers to search for alpha.
+The Devise platform gives you access to a segmentation of financial markets into tradeable representations that are engineered to make it easier for investment managers to search for alpha.
 
-Specifically, for a tradeable representation/lepton to make it to the Devise blockchain, it needs to satisfy the four criteria of usefulness discussed in our `yellow paper`_. Namely, the new lepton needs to:
+Specifically, for a tradeable representation/lepton to make it to the Devise platform, it needs to satisfy the four criteria of usefulness discussed in our `yellow paper`_. Namely, the new lepton needs to:
 
 
 + Have high incremental diversification value, both relative to the existing blockchain and to all U.S. futures.
@@ -58,11 +58,11 @@ Specifically, for a tradeable representation/lepton to make it to the Devise blo
 
 Guaranteed Scarcity
 -------------------
-The incentives of alternative data vendors and their clients often conflict. Vendors aim to sell their data to as many investment managers as possible to maximize revenue. However, as an alternative dataset becomes popular, it gets 'priced-in', and its intrinsic value to each investment manager using it declines. For that reason, investment managers typically seek exclusivity deals, thereby placing a cap on vendors revenue. The Devise marketplace aligns our incentive to yours.
+The incentives of alternative data vendors and their clients often conflict. Vendors aim to sell their data to as many investment managers as possible to maximize revenue. However, as an alternative dataset becomes popular, it gets 'priced-in', and its intrinsic value to each investment manager using it declines. For that reason, investment managers typically seek exclusivity deals, thereby placing a cap on vendors revenue. The Devise platform aligns our incentive to yours.
 
 Access to the Devise alternative exchange is capped to 100 seats at any point in time, so as to preserve the intrinsic utility of the blockchain to you. In case you seek a higher level of exclusivity, you can bid for as many seats as you want, up to the maximum of 100.
 
-Seats are reallocated on a monthly basis following an auction during which the rent per seat for the following month is determined. The auction rules aim at finding the fair value of the Devise blockchain. As a result, the cap on the number of seats does not limit our bottom line; our bottom line is directly tied to the usefulness of leptons on the Devise blockchain.
+Seats are reallocated on a monthly basis following an auction during which the rent per seat for the following month is determined. The auction rules aim at finding the fair value of the Devise platform. As a result, the cap on the number of seats does not limit our bottom line; our bottom line is directly tied to the usefulness of leptons on the Devise blockchain.
 
 We believe that the more useful Devise leptons are, the more you will be willing to pay for a seat, and the more money Pit.AI Technologies will make, despite the capped number of seats.
 
@@ -73,17 +73,17 @@ We know that information leakage erodes your alpha. Nobody needs to know what al
 
 By using smart contracts instead of traditional paper agreements, a cryptocurrency instead of bank wires, and elliptic-curve cryptography to authenticate API requests, we never need to know who you are, neither does anyone else.
 
-You have full control over which public key(s) you use to interact with the Devise blockchain, and no one can tell which investment manager owns which public key(s).
+You have full control over which public key(s) you use to interact with the Devise platform, and no one can tell which investment manager owns which public key(s).
 
 
 
 Decentralized Audit of Scarcity on Ethereum
 -------------------------------------------
-Our rental contract is an Ethereum smart contract. The list of all public keys authorized to access the Devise blockchain, along with the total number of seats occupied, and associated bids, are forever publicly accessible as immutable data on the Ethereum blockchain, for free.
+Our rental contract is an Ethereum smart contract. The list of all public keys authorized to access the Devise platform, along with the total number of seats occupied, and associated bids, are forever publicly accessible as immutable data on the Ethereum blockchain, for free.
 
 Hence, the Ethereum blockchain effectively serves as a decentralized audit system, which you can use to verify our auction pricing and seat allocation mechanisms, including checking that the cap on the number of seats allocated is enforced.
 
-We provide you utility functions to audit all our smart contracts in Python. You can also do this by querying our deployed contract directly from any node of the Ethereum network, for instance Etherscan_.
+We provide you utility functions to audit all our smart contracts in Python. You can also do this by querying our deployed contract directly from any node of the Ethereum network, for instance, Etherscan_.
 
 
 
@@ -330,7 +330,7 @@ Once the smart contract has a record of you being authorized to request historic
 
 For more details on the structure of downloaded data, please consult our `trading specification`_.
 
-Once you have downloaded historical data, we encourage you to estimate how much value you expect to get out of the Devise blockchain, in preparation for auctions.
+Once you have downloaded historical data, we encourage you to estimate how much value you expect to get out of the Devise platform, in preparation for auctions.
 
 
 
@@ -355,7 +355,7 @@ A bid can be submitted like so:
 
 .. code-block:: python
 
-    # Submit a bid for 10 seats on the Devise blockchain.
+    # Submit a bid for 10 seats on the Devise platform.
     seats, lmt_price = 10, 2000
     devise_client.lease_all(lmt_price, seats)
 
@@ -409,7 +409,7 @@ Assets Listing: Proof-Of-Usefulness (POU)
 -----------------------------------------
 Every lepton is a trading strategy trading up to 60+ U.S. futures. A trading strategy defines a mapping between a compressed representation of the state of financial markets [#]_ and a target set of portfolio weights. Leptons that are promising in-sample are considered to be added to the blockchain, based on out-of-sample data.
 
-A lepton is added to the current Devise blockchain if and only if its out-of-sample returns time series is found to sufficiently add to the *usefulness* of the reference pool of assets consisting of all leptons currently on the Devise blockchain, and a universe of U.S. futures accounting for 90% of U.S. trading volume. In other words, for a new lepton to be added to the Devise blockchain,  it needs to add value to both the ticker symbols segmentation of financial markets and all previously found leptons.
+A lepton is added to the current Devise blockchain if and only if its out-of-sample returns time series is found to sufficiently add to the *usefulness* of the reference pool of assets consisting of all leptons currently on the Devise platform, and a universe of U.S. futures accounting for 90% of U.S. trading volume. In other words, for a new lepton to be added to the Devise platform,  it needs to add value to both the ticker symbols segmentation of financial markets and all previously found leptons.
 
 Specifically, to be added to the blockchain, each new lepton should pass the four criteria of incremental usefulness relative to the reference pool above, as defined in our `yellow paper`_: sufficient incremental diversification, sufficient predictability, suitability for passive investment, and acceptable tail impact.
 
@@ -418,7 +418,7 @@ Predictability
 ~~~~~~~~~~~~~~
 First, we test whether the candidate lepton has sufficiently predictable returns out-of-sample, as per Section 4 of our `yellow paper`_.
 
-Simply put, the candidate lepton is rejected for not being sufficiently predictable when, with p-value 5%, we can reject the null hypothesis H0 that its measure of auto-predictability is as high as those of exchange traded assets.
+Simply put, the candidate lepton is rejected for not being sufficiently predictable when, with p-value 5%, we can reject the null hypothesis H0 that its measure of auto-predictability is as high as those of exchange-traded assets.
 
 Exchange traded assets considered are a set of U.S. futures accounting for 90% of trading volume, and constituents of the S&P 100. Using out-of-sample data, we compute the measure of auto-predictability of each of the exchange-traded assets considered, and we learn a canonical distribution of measures of auto-predictability of exchange-traded assets by solving a Bayesian density estimation problem under a Normal-Inverse-Gamma prior.
 
@@ -430,7 +430,7 @@ Diversification
 ~~~~~~~~~~~~~~~
 Second, we ensure that the candidate lepton sufficiently diversifies the reference pool out-of-sample, as per Section 3 of our `yellow paper`_.
 
-Each company in the S&P 100 is a landmark in the American stock market. Simply put, we want every lepton added to the Devise blockchain to be as unique as a young American company making it to the S&P 100.
+Each company in the S&P 100 is a landmark in the American stock market. Simply put, we want every lepton added to the Devise platform to be as unique as a young American company making it to the S&P 100.
 
 More precisely, to be added to the blockchain, we require of the candidate lepton that it diversifies the reference pool by more than a company in the S&P 100 diversifies the rest of the S&P 100 on average.
 
@@ -448,9 +448,9 @@ We use as the benchmark for assets known to be suitable for passive investment c
 
 Tail Impact
 ~~~~~~~~~~~
-Finally, to be added to the Devise blockchain, a candidate lepton needs to have a non-negative impact on the tails of the reference pool out-of-sample, as defined in Section 5 of our `yellow paper`_.
+Finally, to be added to the Devise platform, a candidate lepton needs to have a non-negative impact on the tails of the reference pool out-of-sample, as defined in Section 5 of our `yellow paper`_.
 
-In other words, a newly added lepton should not make the tails of the Devise blockchain any heavier.
+In other words, a newly added lepton should not make the tails of the Devise platform any heavier.
 
 
 
@@ -476,13 +476,13 @@ Devise leptons can be bought, sold, ignored, or a combination of these, across t
 
 The best analogy to Devise data updates are orderbook updates, which provide market participants sufficient information on *what to do* to buy or sell exchange-traded assets, but do not recommend buying or selling a specific security.
 
-Clients choosing to buy or sell some or all leptons on the Devise blockchain do so at their own discretion and risk.
+Clients choosing to buy or sell some or all leptons on the Devise platform do so at their own discretion and risk.
 
 
 
 Devise Leptons Are Provided As-Is
 ---------------------------------
-By buying Devise tokens or requesting access to the Devise blockchain, clients acknowledge that they have read our `yellow paper`_, and agree with the approach we propose therein for quantifying the usefulness of a tradeable representation of financial markets.
+By buying Devise tokens or requesting access to the Devise platform, clients acknowledge that they have read our `yellow paper`_, and agree with the approach we propose therein for quantifying the usefulness of a tradeable representation of financial markets.
 
 Clients also agree that payments in Devise tokens to access the Devise blockchain are not refundable and are for:
 
@@ -495,9 +495,9 @@ The Devise Token Is A Utility Token
 -----------------------------------
 The primary purpose of the Devise token is to provide an incentive mechanism to support the engineering of representations of financial markets that are more useful than ticker symbols, in the sense of our `yellow paper`_.
 
-The monthly auction ensures that the rent per seat to access the Devise blockchain, and consequently the demand for Devise tokens, accurately and dynamically reflects the usefulness of the blockchain to investment managers.
+The monthly auction ensures that the rent per seat to access the Devise platform, and consequently the demand for Devise tokens, accurately and dynamically reflects the usefulness of the blockchain to investment managers.
 
-We expect a rational investment manager to submit bids in line with the value he/she can extract from the representations provided by leptons on the blockchain, and consequently his/her demand for Devise tokens will vary with the use he/she can make of the Devise blockchain.
+We expect a rational investment manager to submit bids in line with the value he/she can extract from the representations provided by leptons on the blockchain, and consequently his/her demand for Devise tokens will vary with the use he/she can make of the Devise platform.
 
 As the supply of Devise tokens is limited, we expect the price of Devise tokens to be mostly driven by the demand for Devise tokens from investment managers. Hence, miners and Pit.AI Technologies are incentivized to maximize the utility of the Devise blockchain to investment managers.
 
