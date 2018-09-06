@@ -9,7 +9,7 @@ Understanding Time
 ******************
 Historical portfolio weights, historical returns and ongoing portfolio weights updates always contain a :code:`date` field in the format :code:`YYYYMMDD`. The market state representation consumed by the corresponding lepton to generate the associated update is as of the end of that trading day Eastern Time.
 
-Portfolio weights updates are usually available shortly after exchange close on the associated :code:`date`, and in any case before 7AM PT on the business day following the associated :code:`date` field.
+Portfolio weights updates are usually available shortly after exchange close on the associated :code:`date`, and in any case before 7AM ET on the business day following the associated :code:`date` field.
 
 
 
