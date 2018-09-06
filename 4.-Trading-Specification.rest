@@ -96,11 +96,11 @@ What To Trade?
 ^^^^^^^^^^^^^^
 Buying a lepton is done by following its investment decisions. It entails three steps:
 
-#. Entering into the position,
+#. Entering into the positions,
 
 #. Rebalancing to closely follow the investment decisions made by the lepton as they change,
 
-#. Flatening all positions to exit the lepton position.
+#. Flattening all positions to exit the lepton position.
 
 To complete Step 1, throughout the trading day on Monday 11th June 2018, we should be targeting the allocation
 
@@ -116,15 +116,15 @@ which is the last decision made by the lepton at the time. To do so, we need to:
 
 * Buy 4,000,000 USD worth of British pound front-month futures,
 
-* Short-Sell 3,000,000 USD worth of 30 year US treasury bond front-month futures,
+* Short-Sell 3,000,000 USD worth of 30 Year US treasury bond front-month futures,
 
 * Short-Sell 2,000,000 USD worth of corn front-month futures.
 
 All amounts are USD exposure; the exact number of contracts we need to buy/sell in each transaction depends on the price of the future contract and contract specifications.
 
-Unlike assets that can be own, which require a single transaction to be bought, to buy a Devise lepton, we need to make sure to closely follow all portfolio updates made by the lepton from this point until we flatten your positions.
+Unlike securities, which require a single transaction to be bought, to buy a Devise lepton, we need to make sure to closely follow all portfolio updates made by the lepton from this point until we flatten our positions.
 
-The following day (on Tuesday 12th June 2018), a new portfolio update is available (by 7AM ET), so we need to rebalance our portfolio to the allocation
+The following day (on Tuesday 12th June 2018), a new portfolio update is available (by 7 AM ET), so we need to rebalance our portfolio to the allocation
 
 +------------+------------+------------+------------+-----------+
 |    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F | CME_C_1_F |
@@ -134,7 +134,7 @@ The following day (on Tuesday 12th June 2018), a new portfolio update is availab
 
 Doing so requires:
 
-* Calculating our new dollar exposures marked-to-market in each of the 4 futures, and deducing our total wealth marked-to-market,
+* Calculating our new dollar exposures marked-to-market in each of the 4 futures, and infering our total wealth marked-to-market,
 
 * Estimating what dollar exposure we should be having in each of the 4 futures to follow the new update,
 
