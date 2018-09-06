@@ -128,7 +128,7 @@ We separated the money account role from the API account role so that your digit
 
 Devise data and/or account credentials should not be shared or sold. 
 
-We reserve the right to put in place measures to deter, identify and ban addresses suspected to share or sell Devise data or credentials. Once more, if you believe your API account has been compromised, you should designate a new beneficiary as soon as possible by calling :code:`DeviseClient.designate_beneficiary` or :code:`DeviseClient.create_beneficiary` from the paying account.
+We reserve the right to put in place measures to deter, identify and ban addresses suspected of sharing or selling Devise data or credentials. Once more, if you believe your API account has been compromised, you should designate a new beneficiary as soon as possible by calling :code:`DeviseClient.designate_beneficiary` or :code:`DeviseClient.create_beneficiary` from the paying account.
 
 
 
