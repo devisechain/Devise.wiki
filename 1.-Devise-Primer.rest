@@ -68,8 +68,8 @@ Hence, the Ethereum blockchain effectively serves as a decentralized audit syste
 We provide you utility functions to audit all our smart contracts in Python. You can also do this by querying our deployed contract directly from any node of the Ethereum network, for instance, Etherscan_.
 
 
-Anonymous Access
-----------------
+Anonymous Access To Avoid Information Leakage
+---------------------------------------------
 We know that information leakage erodes your alpha. Nobody needs to know what alternative data drive your investment process, not even your alternative data vendor.
 
 By using smart contracts instead of traditional paper agreements, a cryptocurrency instead of bank wires, and elliptic-curve cryptography to authenticate API requests, we never need to know who you are, neither does anyone else.
