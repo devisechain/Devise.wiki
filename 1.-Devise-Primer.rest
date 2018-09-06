@@ -534,7 +534,7 @@ Mining Devise leptons is currently restricted to Pit.AI Technologies, and will b
 
 .. _`security best practices`: https://github.com/devisechain/Devise/wiki/7.-Security-Best-Practices
 
-.. _`how Devise relates to Pit.AI Technologies' mission`: https://github.com/devisechain/Devise/wiki/2.-Devise-and-Our-Mission
+.. _`how Devise relates to Pit.AI Technologies' mission`: https://github.com/devisechain/Devise/wiki/2.-Devise-and-Pit.AI-Technologies
 
 .. _Pyenv: https://github.com/pyenv/pyenv
 
