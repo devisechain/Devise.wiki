@@ -133,9 +133,10 @@ In other words, a newly added lepton should not make the tails of the Devise pla
 Pricing
 -------
 
+**********
+Developers
+**********
 
-Developer Primer
-================
 We have built the :code:`devise` Python package so that you may perform any Devise-related tasks in a few lines of Python code. From buying DVZ tokens with ETH, to interacting with our deployed Ethereum rental smart contract (on-chain or off-chain), to interacting with our crypto-powered API.
 
 All we ask of you is that you use Python 3. If you don't want to switch to Python 3, you might find Pyenv_ useful.
@@ -144,7 +145,7 @@ In all code snippets below :code:`python` and :code:`pip` are Python 3 equivalen
 
 
 Getting Started
----------------
+===============
 
 Installation
 ~~~~~~~~~~~~
