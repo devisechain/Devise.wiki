@@ -12,9 +12,9 @@ This page is provided for users who would prefer interacting with our cryptograp
 Cryptographic API Specification
 ###############################
 
-The Devise cryptographic API enables anonymous access to trading data associated to leptons on the Devise blockchain.
+The Devise cryptographic API enables anonymous access to trading data associated to leptons on the Devise alternative exchange.
 
-These include ongoing portfolio weights updates, historical portfolio weights, and historical returns of all leptons on the Devise blockchain.
+These include ongoing portfolio weights updates, historical portfolio weights, and historical returns of all leptons on the Devise alternative exchange.
 
 In a nutshell, like any web API, you need to tell us who you are, and what want, and our API needs to confirm that you are who you claim to be and that you are authorized to get what you want.
 
@@ -119,11 +119,11 @@ See the full `trading specifications <4.-Trading-Specification>`_ for more detai
 Latest Weights: /v1/devisechain/latest_weights
 ==================================
 Parameters:
-    :code:`address`: the address of the beneficiary entitled to a seat on the Devise blockchain, as per the rental smart contract.
+    :code:`address`: the address of the beneficiary entitled to a seat on the Devise alternative exchange, as per the rental smart contract.
 
-Use this endpoint to download the latest available weights. The downloaded file will be a zip archive containing multiple comma separated files. Each file is named after a lepton on the Devise blockchain, and contains the latest portfolio weights as per that lepton.
+Use this endpoint to download the latest available weights. The downloaded file will be a zip archive containing multiple comma separated files. Each file is named after a lepton on the Devise alternative exchange, and contains the latest portfolio weights as per that lepton.
 
-Leptons on the Devise blockchain produce weights on a daily basis. New weights become available on the API by 7:00AM ET.
+Leptons on the Devise alternative exchange produce weights on a daily basis. New weights become available on the API by 7:00AM ET.
 
 
 Historical Weights: /v1/devisechain/historical_weights
@@ -131,7 +131,7 @@ Historical Weights: /v1/devisechain/historical_weights
 Parameters:
     :code:`address`: the address of the beneficiary authorized to download historical data, as per the rental smart contract.
 
-Use this endpoint to download the time series of portfolio weights leptons on the Devise blockchain would have produced in the past. The downloaded file will be a tar archive containing multiple comma separated files. Each file is named after a lepton, and contains the full portfolio weights time series for the corresponding lepton.
+Use this endpoint to download the time series of portfolio weights leptons on the Devise alternative exchange would have produced in the past. The downloaded file will be a tar archive containing multiple comma separated files. Each file is named after a lepton, and contains the full portfolio weights time series for the corresponding lepton.
 
 Historical data are delayed by a month.
 
@@ -143,7 +143,7 @@ Parameters:
 
     :code:`entry_point`: one of :code:`o1` and :code:`c1`.
 
-Use this endpoint to download the time series of daily returns of leptons on the Devise blockchain. The downloaded file will be a tar archive containing multiple comma separated files. Each file is named after a lepton, and contains the full returns time series for the corresponding lepton and entry point.
+Use this endpoint to download the time series of daily returns of leptons on the Devise alternative exchange. The downloaded file will be a tar archive containing multiple comma separated files. Each file is named after a lepton, and contains the full returns time series for the corresponding lepton and entry point.
 
 Entry points are assumptions on when received portfolio weights updates are acted on, and what price is used to mark leptons to market.
 
