@@ -70,7 +70,7 @@ We provide you utility functions to audit all our smart contracts in Python. You
 
 Anonymous Access To Avoid Information Leakage
 ---------------------------------------------
-We know that information leakage erodes your alpha. Nobody needs to know what alternative data drive your investment process, not even your alternative data vendor.
+We know that information leakage erodes your alpha. Nobody needs to know what alternative data drive your investment process, not even your alternative data vendor, or what assets you buy/sell.
 
 By using smart contracts instead of traditional paper agreements, a cryptocurrency instead of bank wires, and elliptic-curve cryptography to authenticate API requests, we never need to know who you are, neither does anyone else.
 
@@ -79,14 +79,14 @@ You have full control over which public key(s) you use to interact with the Devi
 
 
 
-How Does it Work?
+How Does It Work?
 =================
 
-We have built this package so that you may perform any Devise-related tasks in a few lines of Python code. From buying DVZ tokens with ETH in our initial token sale, to interacting with our deployed Ethereum rental smart contract (on-chain or off-chain), to interacting with our cryptographic API.
+We have built the :code:`devise` Python package so that you may perform any Devise-related tasks in a few lines of Python code. From buying DVZ tokens with ETH in our initial token sale, to interacting with our deployed Ethereum rental smart contract (on-chain or off-chain), to interacting with our cryptographic API.
 
 All we ask of you is that you use Python 3. If you don't want to switch to Python 3, you might find Pyenv_ useful.
 
-In all code snipets below :code:`python` and :code:`pip` are Python 3 equivalent. Replace with :code:`python3` and :code:`pip3` respectively if the :code:`python` alias maps to Python 2 on your machine.
+In all code snippets below :code:`python` and :code:`pip` are Python 3 equivalent. Replace with :code:`python3` and :code:`pip3` respectively if the :code:`python` alias maps to Python 2 on your machine.
 
 
 Getting Started
