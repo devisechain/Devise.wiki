@@ -134,9 +134,9 @@ Pricing
 -------
 
 
-Python Code Primer
-==================
-We have built the :code:`devise` Python package so that you may perform any Devise-related tasks in a few lines of Python code. From buying DVZ tokens with ETH in our initial token sale, to interacting with our deployed Ethereum rental smart contract (on-chain or off-chain), to interacting with our cryptographic API.
+Developer Primer
+================
+We have built the :code:`devise` Python package so that you may perform any Devise-related tasks in a few lines of Python code. From buying DVZ tokens with ETH, to interacting with our deployed Ethereum rental smart contract (on-chain or off-chain), to interacting with our crypto-powered API.
 
 All we ask of you is that you use Python 3. If you don't want to switch to Python 3, you might find Pyenv_ useful.
 
@@ -170,11 +170,11 @@ All our smart contracts are Ethereum smart contracts. Our API on the other hand,
 
 By default, we will always attempt to connect to the Ethereum network using a public node. You may also specify a specific Ethereum node URL to connect to.
 
-For signing Ethereum transactions, we support hardware wallets (to be specific, `Ledger Nano S`_ for now, and soon Trezor_), keyfiles, and clear private keys.
+For signing Ethereum transactions, we support hardware wallets (to be specific, `Ledger Nano S`_ for now, and soon Trezor_), encrypted keystore files, and clear private keys.
 
 Interactions with our Ethereum smart contracts can be of two types. Some operations only need to read the state of our smart contracts (e.g. to retrieve the list of all bids, the indicative auction price for the next term, the list of strategies on the blockchain, the list of all bids etc.). These operations are free.
 
-Other operations need to change the state of our smart contracts, and consequently of the Ethereum blockchain (e.g. submit a bid, provision an account, buy tokens, etc.). These operations, like any on-chain Ethereum operations, can only be performed by Ethereum miners, and therefore cost `gas' in Ether.
+Other operations need to change the state of our smart contracts, and consequently of the Ethereum blockchain (e.g. submit a bid, provision an account, buy tokens, etc.). These operations, like any on-chain Ethereum operation, can only be performed by Ethereum miners, and therefore cost `gas' in Ether.
 
 Any gas charged will be deducted from your account, and on-chain transactions will fail if your account does not have enough Ether. We provide the :code:`@costs_gas` decorator in Python to help you differentiate operations that cost gas from operations that are free.
 
@@ -297,7 +297,7 @@ Our initial token sale requires all buyers to undergo KYC. Only whitelisted addr
 
 Step 2: Provision Your Account
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-To access the Devise blockchain, you need to have an escrow account with us that is sufficiently funded. This account is only used to collect rent and determine whether you are eligible to access historical data.
+To access the Devise exchange, you need to have an escrow account with us that is sufficiently funded. This account is only used to collect rent and determine whether you are eligible to access historical data.
 
 
 To create an escrow account with us, and/or provision an existing escrow account with :code:`qty` DVZ tokens, run the following command:
@@ -340,7 +340,7 @@ This will transfer :code:`balance` DVZ tokens from your escrow account back to t
 
 Step 3: (Optional) Request Historical Data
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Historical data consists of the time series of portfolio weights as decided by each lepton on the Devise blockchain, and corresponding marked-to-market returns, going back decades.
+Historical data consists of the time series of portfolio weights as decided by each lepton on the Devise exchange, and corresponding marked-to-market returns, going back four decades.
 
 
 Access to historical data is free, but limited to ligitimate use cases. To download historical data, you first need to request access as a one-off.
@@ -364,12 +364,12 @@ Once the smart contract has a record of you being authorized to request historic
 .. code-block:: python
 
     # Download historical weights of all leptons on the Devise
-    # blockchain and stores them in the file 'devise_historical_weights.tar'
+    # exchange and stores them in the file 'devise_historical_weights.tar'
     # in the current folder.
     historical_weights = devise_client.download_historical_weights()
 
     # Download historical returns of all leptons on the Devise
-    # blockchain and stores them in the file 'devise_historical_returns.tar'
+    # exchange and stores them in the file 'devise_historical_returns.tar'
     # in the current folder.
     historical_returns = devise_client.download_historical_returns()
 
@@ -385,7 +385,7 @@ Rents are always proportional to the total incremental usefulness, defined as th
 
 .. code-block:: python
 
-    # Retrieve the total incremental usefulness of the blockchain.
+    # Retrieve the total incremental usefulness of the exchange.
     total_usefulness = devise_client.total_incremental_usefulness
 
 We use as incremental usefulness the incremental diversification, as defined in the `Yellow Paper`_.
@@ -441,7 +441,7 @@ To download latest weights, run
 .. code-block:: python
 
     # Download latests weights of all leptons on the Devise
-    # blockchain and stores them in the file 'devise_latest_weights_[date].zip'
+    # exchange and stores them in the file 'devise_latest_weights_[date].zip'
     # in the current folder.
     latest_weights = devise_client.download_latest_weights()
 
@@ -450,7 +450,7 @@ For more details on the structure of downloaded data, please consult our `tradin
 
 Important Read
 ==============
-Please read this section carefully before buying Devise tokens and leasing the Devise blockchain.
+Please read this section carefully before buying Devise tokens and leasing the Devise exchange.
 
 
 Devise Leptons Are Not Securities
@@ -477,24 +477,24 @@ Devise Leptons Are Provided As-Is
 ---------------------------------
 By buying Devise tokens or requesting access to the Devise platform, clients acknowledge that they have read our `Yellow Paper`_, and agree with the approach we propose therein for quantifying the usefulness of a tradeable representation of financial markets.
 
-Clients also agree that payments in Devise tokens to access the Devise blockchain are not refundable and are for:
+Clients also agree that payments in Devise tokens to access the Devise exchange are not refundable and are for:
 
-+ Compensating miners for research and compute power spent towards increasing the usefulness of the representations of financial markets provided by the Devise blockchain, as described in our `Yellow Paper`_.
++ Compensating miners for research and compute power spent towards increasing the usefulness of the representations of financial markets provided by the Devise exchange, as described in our `Yellow Paper`_.
 
-+ Compensating Pit.AI Technologies for the infrastructure and processes powering the Devise blockchain.
++ Compensating Pit.AI Technologies for the infrastructure and processes powering the Devise exchange.
 
 
 The Devise Token Is A Utility Token
 -----------------------------------
 The primary purpose of the Devise token is to provide an incentive mechanism to support the engineering of representations of financial markets that are more useful than ticker symbols, in the sense of our `Yellow Paper`_.
 
-The monthly auction ensures that the rent per seat to access the Devise platform, and consequently the demand for Devise tokens, accurately and dynamically reflects the usefulness of the blockchain to investment managers.
+The monthly auction ensures that the rent per seat to access the Devise platform, and consequently the demand for Devise tokens, accurately and dynamically reflects the usefulness of the exchange to investment managers.
 
-We expect a rational investment manager to submit bids in line with the value he/she can extract from the representations provided by leptons on the blockchain, and consequently his/her demand for Devise tokens will vary with the use he/she can make of the Devise platform.
+We expect a rational investment manager to submit bids in line with the value he/she can extract from the representations provided by leptons on the exchange, and consequently his/her demand for Devise tokens will vary with the use he/she can make of the Devise platform.
 
-As the supply of Devise tokens is limited, we expect the price of Devise tokens to be mostly driven by the demand for Devise tokens from investment managers. Hence, miners and Pit.AI Technologies are incentivized to maximize the utility of the Devise blockchain to investment managers.
+As the supply of Devise tokens is limited, we expect the price of Devise tokens to be mostly driven by the demand for Devise tokens from investment managers. Hence, miners and Pit.AI Technologies are incentivized to maximize the utility of the Devise exchange to investment managers.
 
-Investment managers should only buy Devise tokens to access the Devise blockchain, in which case they can only derive value from Devise tokens by exercizing due discretion on whether/when to buy, sell, or ignore leptons on the Devise blockchain, similarly to any other investment decisions they make.
+Investment managers should only buy Devise tokens to access the Devise exchange, in which case they can only derive value from Devise tokens by exercizing due discretion on whether/when to buy, sell, or ignore leptons on the Devise exchange, similarly to any other investment decisions they make.
 
 Although we cannot prevent it, we strongly discourage trading Devise tokens speculatively.
 
