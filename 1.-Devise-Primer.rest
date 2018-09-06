@@ -84,11 +84,12 @@ How Does It Work?
 
 Assets Listing: Proof-Of-Usefulness (POU)
 -----------------------------------------
-Every lepton is a trading strategy trading up to 60+ U.S. futures. A trading strategy defines a mapping between a compressed representation of the state of financial markets [#]_ and a target set of portfolio weights. Leptons that are promising in-sample are considered to be added to the blockchain, based on out-of-sample data.
+Every lepton is a trading strategy trading 26 of the most liquid and oldest U.S. futures. A trading strategy defines a mapping between a compressed representation of the state of financial markets [#]_ and a target set of portfolio weights. Leptons that are promising in-sample are considered to be IPOed on the alternative exchange, based on out-of-sample data.
 
-A lepton is added to the current Devise blockchain if and only if its out-of-sample returns time series is found to sufficiently add to the *usefulness* of the reference pool of assets consisting of all leptons currently on the Devise platform, and a universe of U.S. futures accounting for 90% of U.S. trading volume. In other words, for a new lepton to be added to the Devise platform,  it needs to add value to both the ticker symbols segmentation of financial markets and all previously found leptons.
+A lepton is IPOed on the Devise exchange if and only if its out-of-sample returns time series is found to sufficiently add to the *usefulness* of the reference pool of assets consisting of all leptons currently on the Devise exchange, and a universe of U.S. futures accounting for 90% of U.S. trading volume. In other words, for a new lepton to be added to the Devise platform,  it needs to add value to both all U.S. futures and all previously found leptons.
 
-Specifically, to be added to the blockchain, each new lepton should pass the four criteria of incremental usefulness relative to the reference pool above, as defined in our `Yellow Paper`_: sufficient incremental diversification, sufficient predictability, suitability for passive investment, and acceptable tail impact.
+Specifically, to be IPOed on Devise, each new lepton should pass the four criteria of incremental usefulness relative to the reference pool above, as defined in our `Yellow Paper`_, namely sufficient incremental diversification, sufficient predictability, suitability for passive investment, and acceptable tail impact.
+
 
 Predictability
 ~~~~~~~~~~~~~~
