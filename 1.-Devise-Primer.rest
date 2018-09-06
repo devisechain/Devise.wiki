@@ -455,11 +455,10 @@ Please read this section carefully before buying Devise tokens and leasing the D
 
 Devise Leptons Are Not Securities
 ---------------------------------
-Devise leptons cannot be owned or exchanged. A Devise lepton is a representation of financial markets which clients rent access to, and to whom there can only be a limited number of access at any point in time. Buying or selling Devise leptons entails following or betting against the investment decisions made by the corresponding leptons.
+Devise leptons cannot be owned or exchanged. A Devise lepton is a representation of financial markets, which clients rent access to, and to whom there can only be a limited number of access at any point in time. Buying or selling Devise leptons entails following or betting against the investment decisions made by the corresponding leptons. Devise leptons are not securities.
 
-Securities exchanged as part of buying or selling leptons are liquid exchanged-traded assets, specifically futures contracts trading on U.S. exchanges.
+Securities exchanged as part of buying or selling leptons are liquid exchanged-traded assets, specifically futures contracts trading on U.S. exchanges. These exchanges neither take place on nor are facilitated by the Devise platform. 
 
-Devise leptons are not securities.
 
 
 
@@ -471,17 +470,19 @@ The best analogy to Devise data updates are orderbook updates, which provide mar
 
 Clients choosing to buy or sell some or all leptons on the Devise platform do so at their own discretion and risk.
 
+Devise is an alternative data solution, not investment advice.
+
 
 
 Devise Leptons Are Provided As-Is
 ---------------------------------
 By buying Devise tokens or requesting access to the Devise platform, clients acknowledge that they have read our `Yellow Paper`_, and agree with the approach we propose therein for quantifying the usefulness of a tradeable representation of financial markets.
 
-Clients also agree that payments in Devise tokens to access the Devise exchange are not refundable and are for:
+Clients also agree that payments in Devise tokens to access the Devise exchange are not refundable and are:
 
-+ Compensating miners for research and compute power spent towards increasing the usefulness of the representations of financial markets provided by the Devise exchange, as described in our `Yellow Paper`_.
++ Compensations for research and compute power spent towards increasing the usefulness of the representations of financial markets provided by the Devise exchange, as described in our `Yellow Paper`_.
 
-+ Compensating Pit.AI Technologies for the infrastructure and processes powering the Devise exchange.
++ Compensations for the infrastructure and processes powering the Devise exchange.
 
 
 
@@ -500,7 +501,7 @@ In case you would like to bypass this Python package and interact with our deplo
 
 For details on how to use our cryptographic API directly, we refer you to our `API specification`_.
 
-You can also find out `how Devise relates to our mission`_.
+You can also find out `how Devise relates to Pit.AI Technologies' mission`_.
 
 
 
@@ -533,7 +534,7 @@ Mining Devise leptons is currently restricted to Pit.AI Technologies, and will b
 
 .. _`security best practices`: https://github.com/devisechain/Devise/wiki/7.-Security-Best-Practices
 
-.. _`how Devise relates to our mission`: https://github.com/devisechain/Devise/wiki/2.-Devise-and-Our-Mission
+.. _`how Devise relates to Pit.AI Technologies' mission`: https://github.com/devisechain/Devise/wiki/2.-Devise-and-Our-Mission
 
 .. _Pyenv: https://github.com/pyenv/pyenv
 
