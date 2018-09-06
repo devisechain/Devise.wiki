@@ -484,21 +484,6 @@ Clients also agree that payments in Devise tokens to access the Devise exchange 
 + Compensating Pit.AI Technologies for the infrastructure and processes powering the Devise exchange.
 
 
-The Devise Token Is A Utility Token
------------------------------------
-The primary purpose of the Devise token is to provide an incentive mechanism to support the engineering of representations of financial markets that are more useful than ticker symbols, in the sense of our `Yellow Paper`_.
-
-The monthly auction ensures that the rent per seat to access the Devise platform, and consequently the demand for Devise tokens, accurately and dynamically reflects the usefulness of the exchange to investment managers.
-
-We expect a rational investment manager to submit bids in line with the value he/she can extract from the representations provided by leptons on the exchange, and consequently his/her demand for Devise tokens will vary with the use he/she can make of the Devise platform.
-
-As the supply of Devise tokens is limited, we expect the price of Devise tokens to be mostly driven by the demand for Devise tokens from investment managers. Hence, miners and Pit.AI Technologies are incentivized to maximize the utility of the Devise exchange to investment managers.
-
-Investment managers should only buy Devise tokens to access the Devise exchange, in which case they can only derive value from Devise tokens by exercizing due discretion on whether/when to buy, sell, or ignore leptons on the Devise exchange, similarly to any other investment decisions they make.
-
-Although we cannot prevent it, we strongly discourage trading Devise tokens speculatively.
-
-
 
 Find Out More
 =============
