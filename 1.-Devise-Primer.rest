@@ -28,8 +28,8 @@ Investment Managers
 Why Should You Care?
 ====================
 
-Leptons As Engineered Blue-Chip Synthetic Assets
-------------------------------------------------
+Leptons As Engineered Blue-Chip Assets
+--------------------------------------
 Companies don't IPO so that investment managers can make money, and blue-chip stocks IPO very infrequently. Leptons IPO on (are added to) the Devise alternative exchange if and only if they can provably make it easier for investment managers to generate alpha.
 
 Specifically, for a lepton to make it to the Devise exchange, it needs to satisfy the four criteria of usefulness discussed in our `yellow paper`_. Namely, the new lepton needs to:
