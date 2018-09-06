@@ -272,7 +272,7 @@ Assuming that all assets that have identical (net) returns time series are ident
 
 Alternating Between Buying and Selling Leptons
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Like exchange-traded assets, leptons can be bought, sold, ignored, and a combination of these across time. Choosing to buy, sell or ignore a specific lepton is ultimately the investment manager's responsibility, similarly to how he/she choose to buy, sell or ignored other assets.
+Like exchange-traded assets, leptons can be bought, sold, ignored, and a combination of these across time. Choosing to buy, sell or ignore a specific lepton is ultimately the investment manager's responsibility, similarly to how he/she chooses to buy, sell or ignored other assets.
 
 Leptons on the Devise exchange differ from exchange-traded assets in that they are engineered to make it easier for investment managers to look for alpha/mispricings.
 
