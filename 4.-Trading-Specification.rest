@@ -58,12 +58,12 @@ The gross leverage [#]_ of portfolio weights suggested by Devise leptons is alwa
 
 How To Buy Or Sell Leptons?
 ========================
-Portfolio weights should be understood as the dollar exposures one should have in each exchange traded asset, long if the weight is positive and short otherwise, for 1 dollar of capital.
+Portfolio weights should be understood as the dollar exposures one should have in each exchange-traded asset, long if the weight is positive and short otherwise, for 1 dollar of capital.
 
 For instance, the portfolio weight
 
 +------------+------------+------------+-------------+------------+
-|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F | CME_C_1_F |
+|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F  | CME_C_1_F  |
 +============+============+============+=============+============+
 |  20180608  |     0.1    |     0.4    |     -0.3    |    -0.2    |
 +------------+------------+------------+-------------+------------+
