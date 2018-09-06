@@ -56,9 +56,11 @@ Priority
 Once the auction price has been set, seats are attributed with a price and time priority. Clients who bid higher, and therefore we should think can get more out of the Devise alternative exchange, always get their seats first, and are able to make Devise seats as scarce as they want. Seats are attributed to clients who bid the same limit price on a first come first serve basis; the time used is the time the bid was last modified.
 
 
-Dissecting an Auction
-=====================
-All bids are public, and can be retrieved by running
+*******************************
+Dissecting an Auction in Python
+*******************************
+
+All bids are public and can be retrieved by running
 
 .. code-block:: python
 
@@ -83,7 +85,7 @@ The auction price for the current term and the indicative auction price for the 
 .. code-block:: python
 
     from devise import DeviseClient
-    # Create a Devise client object to interact with our smart contracts and API.
+    # Create a DeviseClient object to interact with our smart contracts and API.
     devise_client = DeviseClient(account='0xd4a6B94E45B8c0185...')
 
     # Retrieve current term rent per seat and per unit of total incremental usefulness.
@@ -97,7 +99,7 @@ The monthly rent per seat for the current term and the indicative rent per seat 
 .. code-block:: python
 
     from devise import DeviseClient
-    # Create a Devise client object to interact with our smart contracts and API.
+    # Create a DeviseClient object to interact with our smart contracts and API.
     devise_client = DeviseClient(account='0xd4a6B94E45B8c0185...')
 
     # Retrieve current term rent per seat and per unit of total incremental usefulness.
@@ -112,7 +114,7 @@ To retrieve the list of all leptons currently on the Devise alternative exchange
 .. code-block:: python
 
     from devise import DeviseClient
-    # Create a Devise client object to interact with our smart contracts and API.
+    # Create a DeviseClient object to interact with our smart contracts and API.
     devise_client = DeviseClient(account='0xd4a6B94E45B8c0185...')
 
     # Retrieve the list of all leptons currently on the Devise alternative exchange. 
@@ -124,6 +126,4 @@ To retrieve the list of all leptons currently on the Devise alternative exchange
     # Retrieve the total usefulness.
     total_usefulness = devise_client.total_incremental_usefulness
     assert sum(all_lepton_incremental_usefulness) == total_usefulness
-
-
 
