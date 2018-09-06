@@ -334,7 +334,7 @@ getHighestBidder() returns (clientAddress, seats, limitPrice)
 
 getIndicativeRentPerSeatNextTerm() returns (uint)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Returns the indicative rent per seat in the following rental term in micro DVZ, if the auction were to stop now. The indicative rent per seat is determined as the current indicative auction price multiplied by the current total incremental usefulness of the blockchain.
+    Returns the indicative rent per seat in the following rental term in micro DVZ, if the auction were to stop now. The indicative rent per seat is determined as the current indicative auction price multiplied by the current total incremental usefulness of the alternative exchange.
 
     Call: free
 
@@ -352,7 +352,7 @@ getNextTermSeats() returns (uint numSeats)
 
 getRentPerSeatCurrentTerm() returns (uint)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Returns the current term's rent per seat in micro DVZ. The rent per seat is determined as the auction price at the beginning of the term multiplied by the total incremental usefulness of the blockchain at the start of the current lease term.
+    Returns the current term's rent per seat in micro DVZ. The rent per seat is determined as the auction price at the beginning of the term multiplied by the total incremental usefulness of the alternative exchange at the start of the current lease term.
 
     Call: free
 
@@ -364,13 +364,13 @@ getSeatsAvailable() returns (uint numSeats)
 
 getTotalIncrementalUsefulness() return (uint)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Get the current total incremental usefulness of the blockchain. Since solidity lacks a float type, divide this number by 1000000 to get the floating point value used for price calculation
+    Get the current total incremental usefulness of the alternative exchange. Since solidity lacks a float type, divide this number by 1000000 to get the floating point value used for price calculation
 
     Call: free
 
 leaseAll(uint limitPrice, uint8 seats)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Use this function to bid for a number of seats for the next lease term. If seats are available in the current term, and the bid is higher than the current term price, prorated dues for the current term are charged and immediate access to the blockchain is granted to the client.
+    Use this function to bid for a number of seats for the next lease term. If seats are available in the current term, and the bid is higher than the current term price, prorated dues for the current term are charged and immediate access to the alternative exchange is granted to the client.
 
     You must maintain a sufficient escrow balance to cover your bid in order to participate in the auction process.
 
@@ -417,13 +417,13 @@ getBeneficiary() returns (address)
 
 getLepton(uint index) returns (string, string, uint)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Get the hash at index. Use this along with the method above to get all the hashes in the blockchain and each hash's incremental usefulness.
+    Get the hash at index. Use this along with the method above to get all the hashes in the alternative exchange and each hash's incremental usefulness.
 
     Call: free
 
 getNumberOfLeptons() returns (uint)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Get the number of unique hashes in the blockchain making up the current total incremental usefulness.
+    Get the number of unique hashes in the alternative exchange making up the current total incremental usefulness.
 
     Call: free
 
