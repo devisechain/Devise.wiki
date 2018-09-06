@@ -268,15 +268,15 @@ addToWhitelist(address beneficiary)
 removeFromWhitelist(address beneficiary)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     Remove the beneficiary from the whitelist, so that he will not be able
-    to participate in the inital token sale.
+    to participate in the initial token sale.
 
     Transaction: costs gas
 
 
-***************************************
-Devise Blockchain Rental Smart Contract
-***************************************
-The steps required to lease access to the Devise blockchain are as follows:
+****************************
+Devise Rental Smart Contract
+****************************
+The steps required to lease access to the Devise alternative exchange are as follows:
 
 #. Create an Ethereum account and fund it with ether.
 #. Buy Devise tokens through the initial token sale contract or through an exchange.
@@ -288,7 +288,7 @@ The steps required to lease access to the Devise blockchain are as follows:
 
 Accounting Related Operations (Provision, Balance, Withdraw)
 ============================================================
-In order to access the Devise blockchain, clients are required to have a sufficiently funded escrow account held by the rental smart account. This account is used to collect rent, determine if a client can honor a bid, and determine whether a client should have access to historical data.
+In order to access the Devise alternative exchange, clients are required to have a sufficiently funded escrow account held by the rental smart account. This account is used to collect rent, determine if a client can honor a bid, and determine whether a client should have access to historical data.
 
 Escrow accounts can be provisioned and withdrawn without restriction, and no overdraft is allowed.
 
