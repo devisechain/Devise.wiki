@@ -88,7 +88,7 @@ The following command starts the Devise docker image, downloading it if necessar
           -v ~/.devise/:/home/ubuntu/.devise/ \
           devisechain/python
 
-Running the command above will start an Ubuntu virtual machine with a working installation of the Devise python3 package, numpy, pandas and a Jupyter notebook server accessible at `http://localhost:3477/ <http://localhost:3477>`_ by default:
+Running the command above will start an Ubuntu virtual machine with a working installation of the :code:`devise` Python 3 package, numpy, pandas and a Jupyter notebook server accessible at `http://localhost:3477/ <http://localhost:3477>`_ by default:
 
 .. code-block:: text
 
