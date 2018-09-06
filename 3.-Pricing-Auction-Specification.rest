@@ -39,7 +39,7 @@ Objective
 =========
 Our auction algorithm aims at finding the fair value of the Devise alternative exchange to all investment managers, under the scarcity constraint that the number of investment managers authorized to access the Devise alternative exchange is capped.
 
-Specifically, the auction price per seat and per bit of incremental usefulness p\ :sup:`min` is the price that maximizes the total value of the Devise alternative exchange under the scarcity constraint that only 100 seats can be attributed at a time in any given term:
+Specifically, the auction price per seat and per bit of incremental usefulness p\ :sup:`*` is the price that maximizes the total value of the Devise alternative exchange under the scarcity constraint that only 100 seats can be attributed at a time in any given term:
 
 .. image:: auction_price_optimization.png
    :width: 40%
