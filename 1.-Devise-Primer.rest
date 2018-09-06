@@ -1,6 +1,6 @@
-###########################################################################################
-Devise: An Ethereum Marketplace for Engineering Better Representations of Financial Markets
-###########################################################################################
+############################################################################################
+Devise: The Alternative Exchange Where Synthetic Assets IPO To Help Fund Managers Hunt Alpha
+############################################################################################
 
 
 .. contents:: Table of Contents
