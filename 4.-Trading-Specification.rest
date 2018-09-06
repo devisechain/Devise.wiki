@@ -159,7 +159,7 @@ Selling Leptons
 ~~~~~~~~~~~~~~~
 Selling a lepton is done by buying the lepton whose portfolio weights are the opposite of those of the lepton we want to sell.
 
-For instance, let's assume we would like to sell 10,000,000 USD worth of the lepton above on Monday 11th June 2018, and hold our position until market open on Monday 17th June 2018.
+For instance, let's assume that we would like to sell 10,000,000 USD worth of the lepton above on Monday 11th June 2018, and hold our position until market open on Monday 17th June 2018.
 
 Recalling that the lepton that we want to **sell** has portfolio weights updates
 
