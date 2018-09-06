@@ -502,7 +502,7 @@ Devise Leptons Are Not Securities
 =================================
 Devise leptons cannot be owned or exchanged. A Devise lepton is a representation of financial markets, which clients rent access to, and to whom there can only be a limited number of access at any point in time. Buying or selling Devise leptons entails following or betting against the investment decisions made by the corresponding leptons. Devise leptons are not securities.
 
-Securities exchanged as part of buying or selling leptons are liquid exchanged-traded assets, specifically futures contracts trading on U.S. exchanges. These exchanges neither take place on nor are facilitated by the Devise platform. 
+Securities exchanged as part of buying or selling leptons are liquid exchanged-traded assets, specifically futures contracts trading on U.S. exchanges. These future trades neither take place on nor are facilitated by the Devise platform. 
 
 
 Devise Leptons Are Not Investment Advice
