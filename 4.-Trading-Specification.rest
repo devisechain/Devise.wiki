@@ -230,7 +230,7 @@ Let us also denote
 |  20180614  |r\ :sub:`51`|r\ :sub:`52`|r\ :sub:`53`|r\ :sub:`54`|
 +------------+------------+------------+------------+------------+
 
-the time series of returns of the future contracts between two entry points. For instance, r\ :sub:`32` is the return between the exchange open (resp. close) on Wednesday 13th June 2018 and the exchange open (resp. close) on Thursday 14th June 2018, when the entry point is o1 (resp. c1).
+the time series of returns of the future contracts between two entry points. For instance, r\ :sub:`32` is the return between the exchange open (resp. close) of ICE_BP_1_F on Wednesday 13th June 2018 and the exchange open (resp. close) of ICE_BP_1_F on Thursday 14th June 2018, when the entry point is o1 (resp. c1).
 
 
 The time series of returns (marked-to-market between two entry points) we would obtain by buying this lepton as described above reads
