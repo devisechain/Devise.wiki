@@ -32,12 +32,12 @@ Here is what a series of portfolio weights updates of a lepton over a week might
 |  20180614  |    -0.1    |     -0.1   |     -0.3    |     0.5    |
 +------------+------------+------------+-------------+------------+
 
-In this simplistic example we assume that the lepton only trade 4 assets so as to ease illustration. However, leptons on the Devise blockchain trade far more assets.
+In this simplistic example we assume that the lepton only trade 4 assets so as to ease illustration. However, leptons on the Devise exchange trade far more assets.
 
 
 Asset Class
 ===========
-All leptons currently on the Devise blockchain are futures trading strategies. This is however not a set requirement, as the Devise marketplace can accommodate trading strategies trading on any exchange traded assets.
+All leptons currently on the Devise exchange are futures trading strategies. This is however not a set requirement, as the Devise marketplace can accommodate trading strategies trading on any exchange-traded assets.
 
 Other asset classes will be considered in the future.
 
@@ -53,7 +53,7 @@ For instance, CME_BO_1_F is the soybean continuous future contract, ICE_BP_1_F i
 
 Leverage
 ========
-The gross leverage [#]_ of portfolio weights suggested by Devise leptons is always 1. Their net exposure [#]_ is always 0; portfolio weights updates suggested by leptons on the Devise blockchain are always long/short and dollar-balanced.
+The gross leverage [#]_ of portfolio weights suggested by Devise leptons is always 1. Their net exposure [#]_ is always 0; portfolio weights updates suggested by leptons on the Devise exchange are always long/short and dollar-balanced.
 
 
 How To Buy Or Sell Leptons?
@@ -274,9 +274,9 @@ Alternating Between Buying and Selling Leptons
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Like exchange-traded assets, leptons can be bought, sold, ignored, and a combination of these across time. Choosing to buy, sell or ignore a specific lepton is ultimately the investment manager's responsibility, similarly to how he/she choose to buy, sell or ignored other assets.
 
-Leptons on the Devise blockchain differ from exchange-traded assets in that they are engineered to make it easier for investment managers to look for alpha/mispricings.
+Leptons on the Devise exchange differ from exchange-traded assets in that they are engineered to make it easier for investment managers to look for alpha/mispricings.
 
-Like electrons, exchanged-traded symbols are very easy to access but carry less (alpha-revealing) information or weight. Like `tauons <https://en.wikipedia.org/wiki/Tau_(particle)>`_ and `muons <https://en.wikipedia.org/wiki/Muon>`_, leptons on the Devise blockchain are (tradeable representations of financial markets that are) much harder to find, but are a lot more (alpha-revealing information) heavy.
+Like electrons, exchanged-traded symbols are very easy to access but carry less (alpha-revealing) information or weight. Like `tauons <https://en.wikipedia.org/wiki/Tau_(particle)>`_ and `muons <https://en.wikipedia.org/wiki/Muon>`_, leptons on the Devise exchange are (tradeable representations of financial markets that are) much harder to find, but are a lot more (alpha-revealing information) heavy.
 
 
 ********************************
@@ -286,7 +286,7 @@ Understanding Historical Returns
 
 Performance, Volatility, Holding Period & Turnover
 ==================================================
-To get historical performance or trading characteristics of leptons on the Devise blockchain, we invite you to download historical data.
+To get historical performance or trading characteristics of leptons on the Devise exchange, we invite you to download historical data.
 
 
 Backtest Assumptions
@@ -300,5 +300,5 @@ o1 returns assume that clients will act on each portfolio weights update at or a
 
 c1 returns assume that clients will act on each portfolio update at or around the exchange close following the publication of the portfolio weights update on the API. Returns correspond to the evolution of the associated sets of portfolio weights, marked-to-market between the next exchange close and the exchange close after next.
 
-.. [#] That is, the sum of absolute values of all weights in an update.
+.. [#] That is, the sum of the absolute values of all weights in an update.
 .. [#] That is, the sum of all weights in an update.
