@@ -19,7 +19,7 @@ Understanding Portfolio Weights
 Here is what a series of portfolio weights updates of a lepton over a week might look like
 
 +------------+------------+------------+-------------+------------+
-|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F | CME_C_1_F |
+|    Date    | CME_BO_1_F | ICE_BP_1_F | CME_US_1_F  |  CME_C_1_F |
 +============+============+============+=============+============+
 |  20180608  |     0.1    |     0.4    |     -0.3    |    -0.2    |
 +------------+------------+------------+-------------+------------+
