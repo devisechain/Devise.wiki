@@ -8,7 +8,7 @@ Devise: The Alternative Exchange
 
 
 ***************
-What is Devise?
+What Is Devise?
 ***************
 
 Assets aren’t listed on traditional exchanges so that hedge funds can generate *alpha*, but clearly markets aren’t fully efficient, and there is alpha to grab. Devise (pronounced \\də.viz\\) [#]_ is an *alternative exchange* containing (hundreds of) synthetic assets that are engineered from the ground-up to help hedge funds hunt alpha.
@@ -115,7 +115,7 @@ We compute incremental diversification using the order-q variant of the `Yellow 
 
 
 
-Suitability for Passive Investment
+Suitability For Passive Investment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Third, the candidate lepton needs to be suitable for passive investment, as described in Section 6 of our `Yellow Paper`_.
 
@@ -164,7 +164,7 @@ Alternatively, you may clone this repo and install it:
 
 For more detailed installation instructions, and for information on platform specific system dependencies, please consult our `Installation Guide <https://github.com/devisechain/Devise/wiki/8.-Installation-Guide>`_
 
-Interacting with Ethereum
+Interacting With Ethereum
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 All our smart contracts are Ethereum smart contracts. Our API on the other hand, which is used to retrieve any trading data about the Devise blockchain, such as historical weights and returns and ongoing weights, is hosted on a private infrastructure.
 
@@ -183,7 +183,7 @@ Any gas charged will be deducted from your account, and on-chain transactions wi
 Typical Workflow
 ----------------
 
-Step 0: Create a Devise Client
+Step 0: Create A Devise Client
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Every Devise-related operation can be performed in Python using the :code:`DeviseClient` class. From buying tokens in the initial token sale to interacting with our rental smart contract, to making calls to our cryptographic API.
 
@@ -263,7 +263,7 @@ To use clear private keys for signing, run
 The :code:`DeviseClient` connects to the Ethereum network through a public node that is chosen for you by default. Which node we connect to does not make any practical difference. However, if you would prefer connecting to a specific Ethereum node, you can do so by populating the :code:`node_url` argument of :code:`DeviseClient`.
 
 
-**Security Note:** We do not use the account management functionality of Ethereum nodes. All transactions are first signed locally and then submitted to the Ethereum network through a public node. Any credential you provide to us (password, keyfile or private key) never leaves your machine and, in particular, is never shared with any Ethereum node.
+**Security Note:** We do not use the account management functionality of Ethereum nodes. All transactions are first signed locally and then submitted to the Ethereum network through a public node. Any credential you provide to us (password, encrypted keystore file or private key) never leaves your machine and, in particular, is never shared with any Ethereum node.
 
 
 
@@ -379,7 +379,7 @@ Once you have downloaded historical data, we encourage you to estimate how much 
 
 
 
-Step 4: Submit a Bid
+Step 4: Submit A Bid
 ~~~~~~~~~~~~~~~~~~~~
 Rents are always proportional to the total incremental usefulness, defined as the sum of all incremental usefulness each lepton added to the chain at the time it was found, as recorded on the deployed rental smart contract.
 
@@ -407,7 +407,7 @@ A bid can be submitted like so:
 For more details on the auction algorithm and other auction-related functionalities available in the :code:`devise` package, take a look at our `auction specification`_.
 
 
-Step 5: (Optional) Designate a Beneficiary
+Step 5: (Optional) Designate A Beneficiary
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Although the same account may be used for sensitive on-chain transactions (e.g. token transfers) and API calls, we recommend using a separate account for API requests. We call this account the beneficiary account.
 
