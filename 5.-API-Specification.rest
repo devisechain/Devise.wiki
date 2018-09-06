@@ -152,20 +152,3 @@ Entry points are assumptions on when received portfolio weights updates are acte
 :code:`c1` assumes portfolio updates are acted on at or around the following exchange close, and the corresponding close price is used as reference price.
 
 Historical data are delayed by a month.
-
-
-
-
-Utility Endpoints
------------------
-
-Continuous Symbol to Ticker Symbol: /v1/devisechain/continous_to_ticker
-====================================
-Parameters:
-    :code:`symbol`: symbol or list of symbols of continuous future contracts, as returned by a weights endpoint.
-
-    :code:`timestamp`: a UTC timestamp.
-
-This endpoint takes the custom/Devise symbol of a continuously adjusted future contract (as per downloaded weights), or a comma-separated list of thereof, and a timestamp, and returns the corresponding ticker symbol(s) at the specified time, taking into account contract depth (e.g. front-month) as well as adjustment method (e.g. first day of the delivery month) deduced from the continuous symbol.
-
-The exchange(s) on which the ticker symbol(s) trade(s) is/are also returned.
