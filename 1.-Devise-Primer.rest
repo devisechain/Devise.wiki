@@ -523,9 +523,9 @@ By buying Devise tokens or requesting access to the Devise platform, clients ack
 
 Clients also agree that payments in Devise tokens to access the Devise exchange are not refundable and are:
 
-+ Compensations for research and compute power spent towards increasing the usefulness of the representations of financial markets provided by the Devise exchange, as described in our `Yellow Paper`_.
++ Compensation for research and compute power spent towards increasing the usefulness of the representations of financial markets provided by the Devise exchange, as described in our `Yellow Paper`_.
 
-+ Compensations for the infrastructure and processes powering the Devise exchange.
++ Compensation for the infrastructure and processes powering the Devise exchange.
 
 
 *************
