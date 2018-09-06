@@ -11,17 +11,13 @@ Devise: The Alternative Exchange
 What is Devise?
 ***************
 
-Devise (pronounced \\də.viz\\) [#]_ is a blockchain-based marketplace for elementary representations of financial markets that are **tradeable** and **more conducive to finding investment opportunities** than the widely-used institutional representation of financial markets provided by exchange-traded assets, or ticker symbols. Think synthetic versions of exchange-traded assets such as stocks and futures, but that are engineered to be more useful to investment managers (e.g. returns more predictable and less correlated, more suitable for passive investment, and with lighter tails).
+Assets aren’t listed on traditional exchanges so that hedge funds can generate *alpha*, but clearly markets aren’t fully efficient, and there is alpha to grab. Devise (pronounced \\də.viz\\) [#]_ is an *alternative exchange* containing (hundreds of) synthetic assets that are engineered from the ground-up to help hedge funds hunt alpha.
 
-Some might view the elementary tradeable representations on the Devise marketplace as **trading strategies**, others as **(synthetic) assets**; we call them **leptons**. [#]_ [#]_ Our aim is that quantitative investment managers will find in determining whether/when to buy or sell leptons an easier investment problem to solve than determining whether/when to buy or sell ticker symbols.
+Each synthetic asset on Devise, which we call **leptons** [#]_ [#]_, is a stream of long/short dollar-balanced portfolios of 26 of the oldest and most liquid U.S. futures, whose weights are rebalanced on a daily basis, shortly after market close. In particular, Devise is a set of data streams, and leptons are not investments or securities and cannot be physically or digitally owned. Instead, *buying* a lepton is done by following its portfolio weight updates, and *selling* a lepton is done by betting against its portfolio portfolio weights updates. 
 
-Leptons available on the Devise marketplace form a blockchain. Each block corresponds to a lepton that is identified by a unique hash, and references the last block/lepton found. A new block is added to the blockchain if and only if the representation it encodes provably makes the existing blockchain sufficiently more conducive to finding investment opportunities or, equivalently, if and only if it sufficiently adds to the usefulness of the existing blockchain; we call this **proof-of-usefulness**, and it has been formalized in our `yellow paper`_.
+Devise is restricted to professional investment managers (e.g. registered investment advisors), and they should exercise due discretion to determine if/when to buy, sell or ignore any lepton, similarly to how they would do so for any traditional exchange-traded asset. The Devise platform does not engage in, or facilitate the buying or selling of future contracts or any other security.
 
-Upon adding leptons to the blockchain, miners are paid in Devise tokens (DVZ) proportionally to the amount of incremental usefulness the newly found lepton adds to the current blockchain. Investment managers lease access to the streams of investment decisions or portfolio weights produced by leptons on the Devise blockchain using Devise tokens (DVZ), the same way they would subscribe to market data to trade ticker symbols.
-
-However, unlike market data subscriptions, **the number of concurrent access to the Devise blockchain is capped to a maximum number of seats**, so as to ensure that the intrinsic utility of the blockchain to our clients does not decrease with the popularity of the blockchain. Clients bid for as many seats as they want, up to a global maximum number of seats of 100, and seats are reallocated on a monthly basis through an auction.
-
-The whole Devise offering is **anonymous** end-to-end. Payments are made in Devise tokens, agreements are signed through Ethereum smart contracts, streams of data are served through a cryptographic API using elliptic-curve cryptography to authenticate clients, and access rights are controlled by inspecting our smart contracts.
+Scarcity of access to Devise is guaranteed so as to prevent inefficiencies captured by Devise leptons from being *priced-in* over time. The scarcity guarantee can be audited without a trusted central party, and in a fully decentralized fashion. Morevover, Devise can be accessed anonymously end-to-end if privacy or mitigating information leakage is a concerned.
 
 
 
@@ -31,6 +27,17 @@ Investment Managers
 
 Why Should You Care?
 ====================
+
+Leptons As Synthetic Assets
+---------------------------
+
+
+Leptons As Alternative Data
+---------------------------
+
+
+Guaranteed And Auditable Scarcity
+---------------------------------
 
 
 Tradeable Representations Engineered to Ease Alpha Hunt
@@ -54,7 +61,7 @@ Specifically, for a tradeable representation/lepton to make it to the Devise blo
 
 Guaranteed Scarcity
 -------------------
-The incentives of alternative data vendors and their clients often conflict. Vendors aim to sell their data to as many investment managers as possible to maximize revenue. However, as an alternative dataset becomes popular, it gets 'priced-in', and its intrisic value to each investment manager using it declines. For that reason, investment managers typically seek exclusivity deals, thereby placing a cap on vendors revenue. The Devise marketplace aligns our incentive to yours.
+The incentives of alternative data vendors and their clients often conflict. Vendors aim to sell their data to as many investment managers as possible to maximize revenue. However, as an alternative dataset becomes popular, it gets 'priced-in', and its intrinsic value to each investment manager using it declines. For that reason, investment managers typically seek exclusivity deals, thereby placing a cap on vendors revenue. The Devise marketplace aligns our incentive to yours.
 
 Access to the Devise blockchain is capped to 100 seats at any point in time, so as to preserve the intrinsic utility of the blockchain to you. In case you seek a higher level of exclusivity, you can bid for as many seats as you want, up to the maximum of 100.
 
@@ -535,7 +542,7 @@ Mining Devise leptons is currently restricted to Pit.AI Technologies, and will b
 
 .. [#] The name *lepton* comes from the analogy with elementary particles of the same name, that are in the same (half-integer) spin class but have different masses.
 
-.. [#] Strictly speaking, ticker symbols are (special kinds of) leptons in the Devise sense. That said, ticker symbols are to leptons in the Devise sense what electrons are to leptons in the particle physics sense: they are much easier to observe/access than other leptons, but carry the least weight in their respective lepton families.
+.. [#] Strictly speaking, traditional exchange-traded assets are (special kinds of) leptons in the Devise sense. That said, traditional exchange-traded assets are to leptons in the Devise sense what electrons are to leptons in the particle physics sense: they are much easier to observe/access than other leptons, but carry the least weight in their respective lepton families.
 
 .. [#] These compressed representations are the result of ongoing ML research at Pit.AI Technologies to empower our AI to have access to as much price-sensitive information as human quants, without overwhelming our AI computationally. These are not alpha signals, but rather compressed versions of data that can be used to build alpha signals, where the compression preserves the extent to which alpha signals can be built and their quality. For more information, checkout `how Devise relates to our mission`_.
 
