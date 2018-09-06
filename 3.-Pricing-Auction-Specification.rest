@@ -10,13 +10,13 @@ Validity of Bids
 ****************
 Each bid submitted is considered to be the maximum price the bidder is willing to pay to access the Devise alternative exchange for a month, per seat, and per unit of total incremental usefulness.
 
-All bids should be higher than the starting bid of 1,000 DVZ (per seat and per unit of total incremental usefulness), or will be rejected.
+All bids should be higher than the starting bid of 1,000 DVZ (per seat and per unit of total incremental usefulness) or will be rejected.
 
 All successful bidders always end up paying the same rent per seat.
 
 The rent charged to a successful bidder for a term is calculated as the product of the auction price, the total incremental usefulness of the Devise alternative exchange at the beginning of the term, and the number of seats attributed to the bidder.
 
-Bids submitted are automatically valid for all subsequent terms, until they are cancelled. However, clients whose escrow accounts aren't sufficiently funded to honour their bids will see their bids invalidated, and will lose access to the alternative exchange. Bids are cancelled by making a call to :code:`DeviseClient.cancel_bid`.
+Bids submitted are automatically valid for all subsequent terms until they are canceled. However, clients whose escrow accounts aren't sufficiently funded to honor their bids will see their bids invalidated, and will lose access to the alternative exchange. Bids are canceled by making a call to :code:`DeviseClient.cancel_bid`.
 
 
 
@@ -48,7 +48,7 @@ Specifically, the auction price per seat and per bit of incremental usefulness p
 
 where n(p) is the number of seats that would be allocated if we set the auction price to p, considering all valid bids, and p\ :sub:`min` = 1000 is the starting bid.
 
-The auction algorithm is automatically run every time a bid is either submitted, amended or cancelled, and seats are temporarily allocated. At 00:00:00 UTC on the first day of each month, the last seats allocation is automatically frozen and considered good for the month starting.
+The auction algorithm is automatically run every time a bid is either submitted, amended or canceled, and seats are temporarily allocated. At 00:00:00 UTC on the first day of each month, the last seat allocation is automatically frozen and considered good for the month starting.
 
 
 Priority
