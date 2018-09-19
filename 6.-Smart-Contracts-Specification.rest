@@ -166,121 +166,13 @@ transferOwnership(address newOwner)
     Transaction: costs gas
 
 
-*********************************
-Initial Token Sale Smart Contract
-*********************************
-
-The initial token sale smart contract can be used to purchase Devise tokens for use in the rental smart contract.
-
-This contract will be active for a limited period of time.
-
-
-Buying Tokens
-=============
-
-buyTokens(address beneficiary)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Send ethers to this function to buy tokens, and transfer them to the beneficiary address specified.
-    The minimum quantity of micro DVZ that can be purchased is the equivalent of 1 month's rent per the rental contract.
-    Caution: make sure you have access to the beneficiary address specified. There is no way to recover tokens sent to the wrong address.
-
-    Transaction: costs gas
-
-getCurrentRate() returns (uint)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Returns the rate of tokens per wei at the present time (1 ether	== 1e18 wei)
-
-    Call: free
-
-hasClosed() returns (bool)
-^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Returns true if the initial token sale has ended
-
-    Call: free
-
-remainingTokens() returns (uint)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Shows the number of micro DVZ minted still available for sale
-
-    Call: free
-
-Miscellaneous Functions
-=======================
-
-closingTime() returns (uint)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    The ending timestamp of the initial token sale
-
-    Call: free
-
-finalRate() returns (uint)
-^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Number of tokens a buyer gets per wei at the end of the crowdsale
-
-    Call: free
-
-initialRate() returns (uint)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Number of tokens a buyer gets per wei at the start of the crowdsale
-
-    Call: free
-
-openingTime() returns (uint)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    The start timestamp of the initial token sale
-
-    Call: free
-
-token() returns (address)
-^^^^^^^^^^^^^^^^^^^^^^^^^
-    The address of the token contract
-
-    Call: free
-
-tokenWallet() returns (address)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    The wallet from which this contract sells tokens
-
-    Call: free
-
-weiRaised() returns (uint)
-^^^^^^^^^^^^^^^^^^^^^^^^^^
-    The total number of wei raised during the sale
-
-    Call: free
-
-whitelist(address beneficiary) returns(bool)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Check if a beneficiary is on the whitelist.
-
-    Call: free
-
-Owner Operations
-================
-
-addToWhitelist(address beneficiary)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Add the beneficiary to the whitelist, so that he can participate in
-    the initial token sale.
-
-    Transaction: costs gas
-
-removeFromWhitelist(address beneficiary)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    Remove the beneficiary from the whitelist, so that he will not be able
-    to participate in the initial token sale.
-
-    Transaction: costs gas
-
-
 ****************************
 Devise Rental Smart Contract
 ****************************
 The steps required to lease access to the Devise alternative exchange are as follows:
 
 #. Create an Ethereum account and fund it with ether.
-#. Buy Devise tokens through the initial token sale contract or through an exchange.
-#. Provision your tokens into the Devise rental contract.
+#. Fund your escrow account with DVZ tokens.
 #. Call the smart contract's leaseAll function to begin your data lease.
 #. (Optionally) designate a non wallet address to receive data on your behalf. We call this the beneficiary.
 #. Generate your signed API urls using the beneficiary's private key to download the leased data from `our Web API <5.-API-Specification>`_.
@@ -303,6 +195,19 @@ getClientSummary(address _client) returns (address, uint, uint, bool, bool)
     Get the account summary of the given client address. The returned fields are: beneficiary address, allowance, lease term paid, power user status, historical data access.
 
     Call: free
+
+provisionWithEther()
+^^^^^^^^^^^^^^^^^^^^
+    This function allows you to purchase tokens based on the current ETH/USD rate (updated hourly) and a fixed exchange rate of USD/DVZ of 10, and then provisions the tokens purchased into your escrow account. This is a payable function, meaning that you need to specify the number of ethers you would like to spend as part of the transaction parameters.
+
+    Transaction: costs gas
+
+provisionOnBehalfOf(address recipient, uint amount)
+^^^^^^^^^^^^^^^^^^^^^
+    This function allows anyone with DVZ tokens to provision :code:`amount` tokens on behalf of someone else. The tokens provisioned come out of sender's token wallet and the :code:`recipient` will have his escrow account balance increased by :code:`amount` tokens.
+
+    Transaction: costs gas
+
 
 provision(uint amount)
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -502,6 +407,18 @@ setPowerUserMinimum(uint256 amount)
 setRevenueWallet(address addr)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     Used by the owner to change the address of the revenue wallet.
+
+    Transaction: costs gas
+
+setTokenWallet(address addr)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    Used by the owner to change the address of the token wallet.
+
+    Transaction: costs gas
+
+setRateETHUSD(uint256 rate)
+^^^^^^^^^^^^^^^^^^^^^^^^
+    Used by the rate setter to update the ETH/USD rate on an hourly basis using live trading information from Coinbase.
 
     Transaction: costs gas
 

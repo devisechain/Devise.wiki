@@ -85,9 +85,9 @@ or to execute functions that modify the state of the Ethereum blockchain (i.e. f
 
 .. code-block:: python
 
-    # Buy 1,000,000 DVZ tokens
-    qty = 1000000
-    status = devise_client.buy_tokens(qty)
+    # Provision your escrow account with DVZ by transferring qty ETH from your Ethereum wallet to the rental Smart contract.
+    qty = 1000
+    devise_client.fund_account(amount=qty, unit='ETH', source='ETH')
 
 Once the :code:`DeviseClient` instance has been created, and/or the on-chain function has been executed, we advise you to unplug your hardware wallet right away.
 
